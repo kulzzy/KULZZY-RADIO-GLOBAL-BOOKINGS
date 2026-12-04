@@ -188,7 +188,8 @@ body{
     letter-spacing:1.5px;
 }
 
-/* REAL BOOKINGS */
+
+/* ALL TIME BOOKINGS */
 
 .real-section{
     width:100%;
@@ -251,7 +252,7 @@ body{
 
 .real-error{
     text-align:center;
-    color:#b9c5d6;
+    color:#ffc6a6;
     font-size:12px;
     padding:15px;
 }
@@ -289,7 +290,8 @@ body{
         </div>
     </header>
 
-    <!-- ORIGINAL ROTATING GLOBAL DISPLAY -->
+
+    <!-- ROTATING GLOBAL CELEBRATION DISPLAY -->
 
     <section class="booking-card">
 
@@ -334,12 +336,12 @@ body{
     </div>
 
 
-    <!-- REAL CUSTOMER BOOKINGS -->
+    <!-- ALL TIME BOOKINGS -->
 
     <section class="real-section">
 
         <h3 class="real-heading">
-            REAL CELEBRATION BOOKINGS
+            ALL TIME BOOKINGS
         </h3>
 
         <div class="real-bookings" id="realBookings">
@@ -557,10 +559,10 @@ const allCountries=[
 
 
 /* =========================================
-   SPECIFIC CELEBRATION TYPES
+   SPECIFIC CELEBRATION CATEGORIES
 ========================================= */
 
-const birthdayCategories = {
+const birthdayCategories={
 
 "🎂 Birthday Celebration":[
 "1st Birthday",
@@ -601,7 +603,7 @@ const birthdayCategories = {
 };
 
 
-const otherCategories = {
+const otherCategories={
 
 "💼 Career Celebration":[
 "New Job Appointment",
@@ -839,10 +841,12 @@ let used=loadUsed();
 function saveUsed(){
 
     try{
+
         localStorage.setItem(
             "kulzzy_global_used",
             JSON.stringify(used)
         );
+
     }catch(e){}
 
 }
@@ -973,7 +977,7 @@ function formatTime(){
 
 
 /* =========================================
-   DISPLAY ENGINE
+   ROTATING DISPLAY ENGINE
 ========================================= */
 
 const bookingContent=document.getElementById("bookingContent");
@@ -1102,7 +1106,7 @@ function scheduleNext(){
 
 
 /* =========================================
-   DAILY RESET CHECK
+   DAILY RESET
 ========================================= */
 
 setInterval(()=>{
@@ -1123,9 +1127,7 @@ setInterval(()=>{
 },30000);
 
 
-/* =========================================
-   START ROTATING DISPLAY IMMEDIATELY
-========================================= */
+/* START ROTATION IMMEDIATELY */
 
 showBooking();
 
@@ -1133,30 +1135,23 @@ showBooking();
 
 
 <!-- =========================================
-     FIREBASE REAL BOOKINGS
-     INDEPENDENT OF THE ROTATING DISPLAY
+     FIREBASE ALL TIME BOOKINGS
 ========================================= -->
 
 <script type="module">
 
-import {initializeApp}
+import {
+    initializeApp,
+    getApps
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
     getDatabase,
     ref,
-    onValue,
-    query,
-    orderByChild,
-    limitToLast
+    onValue
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-import {
-    getAuth,
-    signInAnonymously
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
 /* FIREBASE CONFIGURATION */
@@ -1182,20 +1177,50 @@ const firebaseConfig={
 };
 
 
-/* USE A SEPARATE FIREBASE APP NAME */
+/* INITIALIZE FIREBASE */
 
-const app=initializeApp(
+const existingApp=getApps().find(
+    app=>app.name==="kulzzyGlobalCelebrationDisplay"
+);
+
+const app=existingApp||initializeApp(
     firebaseConfig,
     "kulzzyGlobalCelebrationDisplay"
 );
 
 const db=getDatabase(app);
-const auth=getAuth(app);
 
 const realBookings=document.getElementById("realBookings");
 
 
-/* SAFE TEXT ELEMENT CREATION */
+/* FORMAT BOOKING DATE */
+
+function formatBookingDate(value){
+
+    if(!value){
+        return "Date not available";
+    }
+
+    const parts=String(value).split("-");
+
+    if(parts.length!==3){
+        return String(value);
+    }
+
+    return new Date(
+        Number(parts[0]),
+        Number(parts[1])-1,
+        Number(parts[2])
+    ).toLocaleDateString("en-US",{
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+
+}
+
+
+/* CREATE BOOKING DETAILS */
 
 function addInfo(card,label,value){
 
@@ -1219,36 +1244,7 @@ function addInfo(card,label,value){
 }
 
 
-/* FORMAT DATE */
-
-function formatBookingDate(value){
-
-    if(!value){
-        return "Date not available";
-    }
-
-    const parts=String(value).split("-");
-
-    if(parts.length!==3){
-        return String(value);
-    }
-
-    const parsed=new Date(
-        Number(parts[0]),
-        Number(parts[1])-1,
-        Number(parts[2])
-    );
-
-    return parsed.toLocaleDateString("en-US",{
-        day:"numeric",
-        month:"long",
-        year:"numeric"
-    });
-
-}
-
-
-/* DISPLAY ONLY REAL BOOKINGS */
+/* DISPLAY GENUINE BOOKINGS */
 
 function displayRealBookings(data){
 
@@ -1281,7 +1277,7 @@ function displayRealBookings(data){
 
         empty.className="real-empty";
 
-        empty.textContent="No real bookings available yet.";
+        empty.textContent="No bookings available yet.";
 
         realBookings.appendChild(empty);
 
@@ -1342,67 +1338,25 @@ function displayRealBookings(data){
 }
 
 
-/* FIREBASE CONNECTION */
+/* CONNECT TO FIREBASE DATABASE */
 
-async function loadRealBookings(){
-
-    try{
-
-        if(!auth.currentUser){
-
-            await signInAnonymously(auth);
-
-        }
-
-        const bookingsQuery=query(
-
-            ref(db,"birthdayWishes"),
-
-            orderByChild("createdAt"),
-
-            limitToLast(100)
-
-        );
+realBookings.innerHTML=
+    '<div class="real-empty">Connecting to bookings...</div>';
 
 
-        onValue(
+onValue(
 
-            bookingsQuery,
+    ref(db,"birthdayWishes"),
 
-            snapshot=>{
+    snapshot=>{
 
-                displayRealBookings(snapshot.val());
+        displayRealBookings(snapshot.val());
 
-            },
+    },
 
-            error=>{
+    error=>{
 
-                console.error(
-                    "Real bookings display error:",
-                    error
-                );
-
-                realBookings.innerHTML="";
-
-                const errorBox=document.createElement("div");
-
-                errorBox.className="real-error";
-
-                errorBox.textContent=
-                    "Real bookings are temporarily unavailable.";
-
-                realBookings.appendChild(errorBox);
-
-            }
-
-        );
-
-    }catch(error){
-
-        console.error(
-            "Firebase connection error:",
-            error
-        );
+        console.error("Firebase booking error:",error);
 
         realBookings.innerHTML="";
 
@@ -1411,18 +1365,14 @@ async function loadRealBookings(){
         errorBox.className="real-error";
 
         errorBox.textContent=
-            "Unable to connect to the bookings database.";
+            "Unable to load bookings: "+
+            (error.code||error.message||"Connection error");
 
         realBookings.appendChild(errorBox);
 
     }
 
-}
-
-
-/* START FIREBASE WITHOUT BLOCKING THE MAIN DISPLAY */
-
-loadRealBookings();
+);
 
 </script>
 
