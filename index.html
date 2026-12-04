@@ -80,7 +80,7 @@ body{
     background:#e8b947;
 }
 
-/* SHARED PREMIUM BOOKING CARD */
+/* GLOBAL CELEBRATION CARD */
 
 .booking-card{
     width:100%;
@@ -354,90 +354,87 @@ body{
 
 <main class="container">
 
-    <header class="heading">
+<header class="heading">
 
-        <h1>KULZZY RADIO GLOBAL</h1>
+    <h1>KULZZY RADIO GLOBAL</h1>
 
-        <h2>CELEBRATION BOOKINGS</h2>
+    <h2>CELEBRATION BOOKINGS</h2>
 
-        <div class="gold-line">
-            <span></span>
-            <b></b>
-            <span></span>
-        </div>
-
-    </header>
-
-
-    <!-- GLOBAL CELEBRATION DISPLAY -->
-
-    <section class="booking-card">
-
-        <div class="booking-content" id="bookingContent">
-
-            <div class="booking-kicker">
-                KULZZY RADIO · GLOBAL COMMUNITY
-            </div>
-
-            <div class="booking-name" id="personName">
-                Loading...
-            </div>
-
-            <div class="booking-category" id="celebration"></div>
-
-            <div class="booking-details">
-
-                <div class="detail">
-                    🌍 COUNTRY: <strong id="country"></strong>
-                </div>
-
-                <div class="detail">
-                    📅 DATE: <strong id="date"></strong>
-                </div>
-
-                <div class="detail">
-                    🕒 TIME: <strong id="time"></strong>
-                </div>
-
-            </div>
-
-            <div class="booking-progress">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="booking-counter" id="counter">
-        GLOBAL CELEBRATIONS
+    <div class="gold-line">
+        <span></span>
+        <b></b>
+        <span></span>
     </div>
 
+</header>
 
-    <!-- ALL TIME BOOKINGS -->
+<!-- GLOBAL CELEBRATION DISPLAY -->
 
-    <section class="real-section">
+<section class="booking-card">
 
-        <h3 class="real-heading">
-            ALL TIME BOOKINGS
-        </h3>
+    <div class="booking-content" id="bookingContent">
 
-        <div class="real-bookings" id="realBookings">
+        <div class="booking-kicker">
+            KULZZY RADIO · GLOBAL COMMUNITY
+        </div>
 
-            <div class="real-empty">
-                Loading bookings...
+        <div class="booking-name" id="personName">
+            Loading...
+        </div>
+
+        <div class="booking-category" id="celebration"></div>
+
+        <div class="booking-details">
+
+            <div class="detail">
+                🌍 COUNTRY: <strong id="country"></strong>
+            </div>
+
+            <div class="detail">
+                📅 DATE: <strong id="date"></strong>
+            </div>
+
+            <div class="detail">
+                🕒 TIME: <strong id="time"></strong>
             </div>
 
         </div>
 
-        <div class="real-counter" id="realCounter">
-            KULZZY RADIO · ALL TIME BOOKINGS
+        <div class="booking-progress">
+            <div class="progress-bar" id="progressBar"></div>
         </div>
 
-    </section>
+    </div>
+
+</section>
+
+<div class="booking-counter" id="counter">
+    GLOBAL CELEBRATIONS
+</div>
+
+<!-- ALL TIME BOOKINGS -->
+
+<section class="real-section">
+
+    <h3 class="real-heading">
+        ALL TIME BOOKINGS
+    </h3>
+
+    <div class="real-bookings" id="realBookings">
+
+        <div class="real-empty">
+            Loading bookings...
+        </div>
+
+    </div>
+
+    <div class="real-counter" id="realCounter">
+        KULZZY RADIO · ALL TIME BOOKINGS
+    </div>
+
+</section>
 
 </main>
-
 
 <script>
 
@@ -604,10 +601,7 @@ female:["Aoife Murphy","Saoirse Kelly","Niamh Byrne","Grace Walsh"]
 
 };
 
-
-/* =========================================
-   COUNTRY LIST
-========================================= */
+/* COUNTRY LIST */
 
 const allCountries=[
 "Albania","Algeria","Andorra","Angola","Antigua and Barbuda",
@@ -641,10 +635,7 @@ const allCountries=[
 "Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
 ];
 
-
-/* =========================================
-   SPECIFIC CELEBRATION TYPES
-========================================= */
+/* CELEBRATION TYPES */
 
 const birthdayCategories={
 
@@ -669,7 +660,6 @@ const birthdayCategories={
 ]
 
 };
-
 
 const otherCategories={
 
@@ -799,10 +789,7 @@ const otherCategories={
 
 };
 
-
-/* =========================================
-   DAILY DUPLICATE PROTECTION
-========================================= */
+/* DAILY DUPLICATE PROTECTION */
 
 function getDateKey(){
 
@@ -851,10 +838,7 @@ function saveUsed(){
 
 }
 
-
-/* =========================================
-   RANDOM GENERATOR
-========================================= */
+/* RANDOM GENERATOR */
 
 function randomItem(array){
 
@@ -906,10 +890,7 @@ function generatePerson(){
 
 }
 
-
-/* =========================================
-   50/50 CELEBRATION MIX
-========================================= */
+/* 50/50 CELEBRATION MIX */
 
 let nextBirthday=Math.random()<0.5;
 
@@ -953,10 +934,7 @@ function chooseCelebration(){
 
 }
 
-
-/* =========================================
-   DATE AND TIME
-========================================= */
+/* DATE AND TIME */
 
 function formatDate(){
 
@@ -978,10 +956,7 @@ function formatTime(){
 
 }
 
-
-/* =========================================
-   FAST GLOBAL DISPLAY ENGINE
-========================================= */
+/* GLOBAL DISPLAY ENGINE */
 
 const bookingContent=document.getElementById("bookingContent");
 
@@ -999,7 +974,6 @@ let displayTimer=null;
 
 const DISPLAY_DURATION=6500;
 const TRANSITION_DURATION=180;
-
 
 function showBooking(){
 
@@ -1088,10 +1062,7 @@ function showBooking(){
 
 }
 
-
-/* =========================================
-   DAILY RESET CHECK
-========================================= */
+/* DAILY RESET CHECK */
 
 setInterval(()=>{
 
@@ -1110,8 +1081,7 @@ setInterval(()=>{
 
 },30000);
 
-
-/* START IMMEDIATELY */
+/* START GLOBAL DISPLAY */
 
 showBooking();
 
@@ -1120,7 +1090,7 @@ showBooking();
 
 <!-- =========================================
      FIREBASE ALL TIME BOOKINGS
-     ONE BOOKING AT A TIME
+     PUBLIC READ VERSION
 ========================================= -->
 
 <script type="module">
@@ -1131,18 +1101,9 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
     getDatabase,
     ref,
-    onValue,
-    query,
-    orderByChild,
-    limitToLast
+    onValue
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-import {
-    getAuth,
-    signInAnonymously
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
 /* FIREBASE CONFIGURATION */
@@ -1176,7 +1137,6 @@ const app=initializeApp(
 );
 
 const db=getDatabase(app);
-const auth=getAuth(app);
 
 const realBookings=document.getElementById("realBookings");
 const realCounter=document.getElementById("realCounter");
@@ -1190,10 +1150,10 @@ const REAL_TRANSITION_DURATION=180;
 let allRealBookings=[];
 let currentRealIndex=0;
 let realDisplayTimer=null;
-let realDisplayStarted=false;
+let latestSnapshotData=null;
 
 
-/* CREATE SAFE TEXT ELEMENT */
+/* SAFE TEXT ELEMENT */
 
 function addInfo(card,label,value){
 
@@ -1246,9 +1206,9 @@ function formatBookingDate(value){
 }
 
 
-/* SHOW EMPTY STATE */
+/* EMPTY OR ERROR DISPLAY */
 
-function showRealEmpty(message){
+function showRealEmpty(message,isError=false){
 
     clearTimeout(realDisplayTimer);
 
@@ -1256,7 +1216,7 @@ function showRealEmpty(message){
 
     const empty=document.createElement("div");
 
-    empty.className="real-empty";
+    empty.className=isError?"real-error":"real-empty";
 
     empty.textContent=message;
 
@@ -1267,7 +1227,7 @@ function showRealEmpty(message){
 }
 
 
-/* PREPARE ONE BOOKING CARD */
+/* CREATE BOOKING CARD */
 
 function createRealBookingCard(booking){
 
@@ -1349,7 +1309,7 @@ function createRealBookingCard(booking){
 }
 
 
-/* DISPLAY THE CURRENT REAL BOOKING */
+/* DISPLAY CURRENT BOOKING */
 
 function showRealBooking(){
 
@@ -1417,9 +1377,11 @@ function showRealBooking(){
 }
 
 
-/* UPDATE BOOKINGS FROM FIREBASE */
+/* PROCESS FIREBASE BOOKINGS */
 
 function displayRealBookings(data){
+
+    latestSnapshotData=data;
 
     const bookings=Object.entries(data||{})
 
@@ -1460,7 +1422,7 @@ function displayRealBookings(data){
     }
 
 
-    /* START WITH THE LATEST BOOKING */
+    /* ALWAYS START WITH THE LATEST BOOKING */
 
     currentRealIndex=0;
 
@@ -1471,30 +1433,15 @@ function displayRealBookings(data){
 
 /* FIREBASE CONNECTION */
 
-async function loadRealBookings(){
+function loadRealBookings(){
 
     try{
 
-        if(!auth.currentUser){
-
-            await signInAnonymously(auth);
-
-        }
-
-        const bookingsQuery=query(
-
-            ref(db,"birthdayWishes"),
-
-            orderByChild("createdAt"),
-
-            limitToLast(100)
-
-        );
-
+        const bookingsRef=ref(db,"birthdayWishes");
 
         onValue(
 
-            bookingsQuery,
+            bookingsRef,
 
             snapshot=>{
 
@@ -1510,7 +1457,8 @@ async function loadRealBookings(){
                 );
 
                 showRealEmpty(
-                    "Real bookings are temporarily unavailable."
+                    "Firebase error: "+error.code,
+                    true
                 );
 
             }
@@ -1525,7 +1473,9 @@ async function loadRealBookings(){
         );
 
         showRealEmpty(
-            "Unable to connect to the bookings database."
+            "Firebase error: "+
+            (error.code||error.message||"Connection failed"),
+            true
         );
 
     }
