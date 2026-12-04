@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06152b">
+<title>KULZZY RADIO GLOBAL CELEBRATION BOOKINGS</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at 50% 0%,#1a3456 0%,transparent 48%),
+    linear-gradient(145deg,#06152b,#020918 75%,#071a34);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.container{
+    width:100%;
+    max-width:650px;
+    margin:auto;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:32px;
+}
+
+.heading h1{
+    color:#f5c95b;
+    font-size:clamp(23px,6vw,37px);
+    font-weight:950;
+    letter-spacing:1.5px;
+    line-height:1.3;
+    text-shadow:0 3px 15px rgba(245,201,91,.2);
+}
+
+.heading h2{
+    color:#fff;
+    font-size:clamp(17px,4.5vw,25px);
+    font-weight:900;
+    letter-spacing:2px;
+    margin-top:8px;
+}
+
+.gold-line{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    margin-top:17px;
+}
+
+.gold-line span{
+    width:55px;
+    height:2px;
+    background:#e8b947;
+}
+
+.gold-line b{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#e8b947;
+}
+
+.booking-card{
+    width:100%;
+    min-height:260px;
+    padding:25px 17px;
+    border:1px solid rgba(238,193,83,.8);
+    border-radius:20px;
+    background:
+    linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
+    box-shadow:
+    0 20px 55px rgba(0,0,0,.4),
+    inset 0 0 25px rgba(255,255,255,.025);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.booking-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:15%;
+    width:70%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#f5cb60,transparent);
+}
+
+.booking-content{
+    width:100%;
+    text-align:center;
+    opacity:1;
+    transform:translateY(0);
+    transition:opacity .5s ease,transform .5s ease;
+}
+
+.booking-content.hidden{
+    opacity:0;
+    transform:translateY(12px);
+}
+
+.booking-kicker{
+    color:#e6bd57;
+    font-size:10px;
+    font-weight:950;
+    letter-spacing:2.5px;
+    margin-bottom:18px;
+}
+
+.booking-name{
+    color:#ffcf59;
+    font-size:clamp(25px,7vw,39px);
+    font-weight:950;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+}
+
+.booking-category{
+    margin-top:13px;
+    color:#fff;
+    font-size:clamp(14px,3.8vw,17px);
+    font-weight:800;
+    line-height:1.5;
+}
+
+.booking-details{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-top:21px;
+}
+
+.detail{
+    color:#dce5f1;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.3px;
+}
+
+.detail strong{
+    color:#f3ca69;
+}
+
+.booking-progress{
+    width:100%;
+    height:3px;
+    margin-top:22px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#f5c95b;
+}
+
+.booking-counter{
+    margin-top:17px;
+    text-align:center;
+    color:#8799b2;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+@media(max-width:380px){
+    .booking-card{
+        padding:22px 12px;
+    }
+    .detail{
+        font-size:12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .booking-content{
+        transition:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="heading">
+        <h1>KULZZY RADIO GLOBAL</h1>
+        <h2>CELEBRATION BOOKINGS</h2>
+
+        <div class="gold-line">
+            <span></span>
+            <b></b>
+            <span></span>
+        </div>
+    </header>
+
+    <section class="booking-card">
+
+        <div class="booking-content" id="bookingContent">
+
+            <div class="booking-kicker">
+                KULZZY RADIO · GLOBAL COMMUNITY
+            </div>
+
+            <div class="booking-name" id="personName">
+                Loading...
+            </div>
+
+            <div class="booking-category" id="celebration">
+            </div>
+
+            <div class="booking-details">
+
+                <div class="detail">
+                    🌍 COUNTRY: <strong id="country"></strong>
+                </div>
+
+                <div class="detail">
+                    📅 DATE: <strong id="date"></strong>
+                </div>
+
+                <div class="detail">
+                    🕒 TIME: <strong id="time"></strong>
+                </div>
+
+            </div>
+
+            <div class="booking-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="booking-counter" id="counter">
+        GLOBAL CELEBRATIONS
+    </div>
+
+</main>
+
+<script>
+
+/* =========================================
+   GLOBAL NAME DATABASE
+========================================= */
+
+const names={
+
+"Nigeria":{
+male:["Chinedu Okafor","Emeka Nwosu","Tunde Adeyemi","Ibrahim Musa","Oluwaseun Bello","Chukwuemeka Obi","Yusuf Abdullahi","Kelechi Eze","Femi Oladipo","David Ekanem"],
+female:["Amara Okafor","Ngozi Eze","Chioma Nwosu","Aisha Bello","Adaeze Obi","Funmi Adeyemi","Zainab Musa","Nneka Okoro","Tomiwa James","Ifeoma Umeh"]
+},
+
+"Brazil":{
+male:["Gabriel Silva","Lucas Santos","Mateus Oliveira","Pedro Costa","Rafael Souza","Joao Pereira","Bruno Rodrigues"],
+female:["Isabella Martinez","Maria Oliveira","Ana Costa","Beatriz Souza","Camila Santos","Juliana Silva","Larissa Pereira"]
+},
+
+"United States":{
+male:["James Anderson","Michael Johnson","William Brown","Daniel Wilson","Ethan Miller","Noah Davis","Alexander Taylor"],
+female:["Olivia Smith","Emma Johnson","Sophia Brown","Ava Wilson","Mia Davis","Charlotte Miller","Amelia Taylor"]
+},
+
+"United Kingdom":{
+male:["Oliver Smith","George Williams","Harry Brown","Jack Taylor","Charlie Wilson","Thomas Evans"],
+female:["Amelia Smith","Isla Williams","Olivia Brown","Emily Taylor","Grace Wilson","Sophie Evans"]
+},
+
+"Ghana":{
+male:["Kwame Mensah","Kofi Asare","Yaw Boateng","Kojo Owusu","Kwabena Osei"],
+female:["Ama Mensah","Akosua Asare","Abena Boateng","Adwoa Owusu","Afia Osei"]
+},
+
+"India":{
+male:["Arjun Sharma","Rahul Patel","Aarav Singh","Rohan Gupta","Vikram Kumar","Aditya Verma"],
+female:["Priya Sharma","Ananya Patel","Diya Singh","Aaradhya Gupta","Meera Kumar","Isha Verma"]
+},
+
+"China":{
+male:["Wei Zhang","Jun Li","Hao Wang","Ming Chen","Lei Liu"],
+female:["Mei Zhang","Li Na","Xia Wang","Yue Chen","Yan Liu"]
+},
+
+"Japan":{
+male:["Haruto Sato","Ren Suzuki","Yuto Tanaka","Sota Watanabe","Kaito Ito"],
+female:["Yui Sato","Aoi Suzuki","Hina Tanaka","Sakura Watanabe","Mei Ito"]
+},
+
+"South Africa":{
+male:["Thabo Nkosi","Sipho Dlamini","Liam Botha","Mandla Khumalo","Sibusiso Mokoena"],
+female:["Nomsa Nkosi","Zanele Dlamini","Amara Botha","Thandi Khumalo","Lerato Mokoena"]
+},
+
+"Kenya":{
+male:["Brian Mwangi","Daniel Otieno","Kevin Kiptoo","David Kamau","Samuel Njoroge"],
+female:["Wanjiku Mwangi","Achieng Otieno","Faith Kiptoo","Mary Kamau","Grace Njoroge"]
+},
+
+"Canada":{
+male:["Liam Martin","Noah Thompson","Lucas Wilson","Benjamin Clark","Ethan White"],
+female:["Charlotte Martin","Emma Thompson","Olivia Wilson","Ava Clark","Sophia White"]
+},
+
+"Australia":{
+male:["Jack Wilson","Oliver Brown","William Jones","Thomas Smith","Henry Taylor"],
+female:["Charlotte Wilson","Isla Brown","Mia Jones","Amelia Smith","Ruby Taylor"]
+},
+
+"Germany":{
+male:["Lukas Müller","Leon Schmidt","Felix Weber","Paul Fischer","Jonas Meyer"],
+female:["Mia Müller","Emma Schmidt","Hannah Weber","Lena Fischer","Anna Meyer"]
+},
+
+"France":{
+male:["Louis Martin","Gabriel Bernard","Arthur Dubois","Jules Thomas","Hugo Robert"],
+female:["Emma Martin","Louise Bernard","Jade Dubois","Alice Thomas","Chloe Robert"]
+},
+
+"Mexico":{
+male:["Santiago Garcia","Mateo Hernandez","Sebastian Lopez","Diego Martinez","Daniel Rodriguez"],
+female:["Sofia Garcia","Valentina Hernandez","Camila Lopez","Isabella Martinez","Ximena Rodriguez"]
+},
+
+"Philippines":{
+male:["Juan Santos","Miguel Reyes","Gabriel Cruz","Nathan Garcia","Liam Mendoza"],
+female:["Maria Santos","Andrea Reyes","Sofia Cruz","Angela Garcia","Nicole Mendoza"]
+},
+
+"Egypt":{
+male:["Omar Hassan","Ahmed Mohamed","Youssef Ali","Karim Ibrahim","Amir Mahmoud"],
+female:["Mariam Hassan","Nour Mohamed","Layla Ali","Salma Ibrahim","Farah Mahmoud"]
+},
+
+"Turkey":{
+male:["Emir Yilmaz","Kerem Demir","Arda Kaya","Mert Celik","Can Aydin"],
+female:["Zeynep Yilmaz","Elif Demir","Defne Kaya","Ece Celik","Aylin Aydin"]
+},
+
+"Spain":{
+male:["Hugo Garcia","Mateo Fernandez","Leo Martinez","Daniel Lopez","Pablo Sanchez"],
+female:["Lucia Garcia","Sofia Fernandez","Martina Martinez","Maria Lopez","Valeria Sanchez"]
+},
+
+"Saudi Arabia":{
+male:["Faisal Al Saud","Abdullah Al Harbi","Omar Al Qahtani","Khalid Al Otaibi"],
+female:["Noura Al Saud","Aisha Al Harbi","Layan Al Qahtani","Mariam Al Otaibi"]
+},
+
+"Argentina":{
+male:["Santiago Perez","Mateo Gonzalez","Thiago Romero","Benjamin Alvarez"],
+female:["Valentina Perez","Martina Gonzalez","Sofia Romero","Lucia Alvarez"]
+},
+
+"Jamaica":{
+male:["Jamal Brown","Andre Campbell","Dwayne Williams","Marcus Johnson"],
+female:["Alicia Brown","Shanice Campbell","Danielle Williams","Tiana Johnson"]
+},
+
+"New Zealand":{
+male:["Oliver Thompson","Jack Wilson","Lachlan Taylor","Noah Anderson"],
+female:["Isla Thompson","Charlotte Wilson","Amelia Taylor","Mia Anderson"]
+},
+
+"Sweden":{
+male:["William Andersson","Oscar Johansson","Hugo Karlsson","Liam Nilsson"],
+female:["Alice Andersson","Elsa Johansson","Maja Karlsson","Astrid Nilsson"]
+},
+
+"Russia":{
+male:["Alexander Ivanov","Dmitry Smirnov","Maxim Petrov","Nikolai Sokolov"],
+female:["Anastasia Ivanova","Maria Smirnova","Sofia Petrova","Elena Sokolova"]
+},
+
+"Indonesia":{
+male:["Budi Santoso","Rizky Pratama","Agus Wijaya","Dimas Saputra"],
+female:["Siti Nurhaliza","Dewi Lestari","Putri Amelia","Ayu Maharani"]
+},
+
+"Malaysia":{
+male:["Muhammad Amir","Ahmad Hakim","Daniel Lim","Wei Jian"],
+female:["Nur Aisyah","Siti Aminah","Mei Ling","Alya Sofia"]
+},
+
+"Pakistan":{
+male:["Muhammad Ali","Ahmed Khan","Hassan Malik","Usman Shah"],
+female:["Ayesha Khan","Fatima Malik","Zara Shah","Maryam Ali"]
+},
+
+"Uganda":{
+male:["Moses Kato","Brian Ssemanda","Daniel Okello","David Mugisha"],
+female:["Sarah Namusoke","Grace Akello","Mary Nakato","Esther Mugisha"]
+},
+
+"Rwanda":{
+male:["Eric Niyonzima","Jean Uwimana","Patrick Habimana"],
+female:["Aline Mukamana","Grace Uwase","Diane Ingabire"]
+},
+
+"Ireland":{
+male:["Sean Murphy","Conor Kelly","Patrick Byrne","Liam Walsh"],
+female:["Aoife Murphy","Saoirse Kelly","Niamh Byrne","Grace Walsh"]
+}
+
+};
+
+
+/* =========================================
+   COUNTRY LIST
+========================================= */
+
+const allCountries=[
+"Albania","Algeria","Andorra","Angola","Antigua and Barbuda",
+"Armenia","Austria","Azerbaijan","Bahamas","Bahrain",
+"Bangladesh","Barbados","Belgium","Belize","Benin",
+"Bhutan","Bolivia","Bosnia and Herzegovina","Botswana",
+"Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia",
+"Cabo Verde","Cameroon","Central African Republic","Chad",
+"Chile","Colombia","Comoros","Congo","Costa Rica",
+"Croatia","Cuba","Cyprus","Czech Republic","Denmark",
+"Djibouti","Dominica","Dominican Republic","Ecuador",
+"El Salvador","Estonia","Eswatini","Ethiopia","Fiji",
+"Finland","Gabon","Gambia","Georgia","Greece","Grenada",
+"Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti",
+"Honduras","Hungary","Iceland","Iran","Iraq","Israel",
+"Italy","Ivory Coast","Jordan","Kazakhstan","Kiribati",
+"Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho",
+"Liberia","Libya","Lithuania","Luxembourg","Madagascar",
+"Malawi","Maldives","Mali","Malta","Mauritania",
+"Mauritius","Moldova","Monaco","Mongolia","Montenegro",
+"Morocco","Mozambique","Myanmar","Namibia","Nauru",
+"Nepal","Netherlands","Nicaragua","Niger","North Macedonia",
+"Norway","Oman","Palau","Panama","Papua New Guinea",
+"Paraguay","Peru","Poland","Portugal","Qatar","Romania",
+"Senegal","Serbia","Seychelles","Sierra Leone","Singapore",
+"Slovakia","Slovenia","Somalia","South Sudan","Sri Lanka",
+"Sudan","Suriname","Switzerland","Syria","Taiwan",
+"Tajikistan","Tanzania","Thailand","Togo","Tonga",
+"Trinidad and Tobago","Tunisia","Turkmenistan","Tuvalu",
+"Ukraine","United Arab Emirates","Uruguay","Uzbekistan",
+"Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+
+/* =========================================
+   CELEBRATION CATEGORIES
+========================================= */
+
+const birthdayCategories=[
+"🎂 Birthday Celebration",
+"🎂 Milestone Birthday",
+"🎂 18th Birthday",
+"🎂 21st Birthday",
+"🎂 30th Birthday",
+"🎂 40th Birthday",
+"🎂 50th Birthday",
+"🎂 60th Birthday",
+"🎂 70th Birthday",
+"🎂 80th Birthday",
+"🎂 90th Birthday",
+"🎂 100th Birthday"
+];
+
+const otherCategories=[
+"💍 Marriage Celebration",
+"💍 Wedding Anniversary",
+"🎓 Graduation Celebration",
+"🎓 Academic Achievement",
+"💼 Career Promotion",
+"💼 New Job Celebration",
+"💰 Financial Breakthrough",
+"🏆 Award Recognition",
+"🏢 Business Achievement",
+"👶 New Baby Celebration",
+"🏡 New Property Celebration",
+"✈️ International Achievement",
+"🎵 Creative Achievement",
+"❤️ Family Celebration",
+"🚀 Personal Achievement",
+"🥇 Sports Victory",
+"🎖️ Professional Achievement",
+"🤝 Reunion Celebration",
+"🌟 New Beginning Celebration",
+"📚 Professional Qualification",
+"🌍 Leadership Achievement",
+"💵 Business Success",
+"🎉 Retirement Celebration",
+"🏅 Community Recognition",
+"🎊 Special Achievement",
+"🌿 Personal Milestone",
+"🎯 Project Completion",
+"🎤 Entertainment Achievement"
+];
+
+
+/* =========================================
+   DAILY DUPLICATE PROTECTION
+========================================= */
+
+function getDateKey(){
+    const d=new Date();
+    return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+let today=getDateKey();
+
+function loadUsed(){
+    try{
+        const saved=JSON.parse(localStorage.getItem("kulzzy_global_used")||"{}");
+
+        if(saved.date!==today){
+            return {date:today,people:[]};
+        }
+
+        return saved;
+
+    }catch(e){
+        return {date:today,people:[]};
+    }
+}
+
+let used=loadUsed();
+
+function saveUsed(){
+    localStorage.setItem("kulzzy_global_used",JSON.stringify(used));
+}
+
+
+/* =========================================
+   RANDOM GENERATOR
+========================================= */
+
+function randomItem(array){
+    return array[Math.floor(Math.random()*array.length)];
+}
+
+function generatePerson(){
+
+    const country=randomItem([
+        ...Object.keys(names),
+        ...allCountries
+    ]);
+
+    let gender=Math.random()<0.5?"male":"female";
+
+    let firstName;
+
+    if(names[country]){
+        firstName=randomItem(names[country][gender]);
+    }else{
+        const fallback={
+            male:["Alex","Daniel","Michael","David","Samuel","James","Adam","John"],
+            female:["Maria","Sarah","Anna","Grace","Emily","Sophia","Amelia","Elena"]
+        };
+
+        firstName=randomItem(fallback[gender]);
+    }
+
+    const person=firstName+"|"+country;
+
+    return {
+        name:firstName,
+        country:country,
+        gender:gender,
+        id:person
+    };
+}
+
+
+/* =========================================
+   EXACT 50/50 DISTRIBUTION
+========================================= */
+
+let birthdayCount=0;
+let otherCount=0;
+
+function chooseCelebration(){
+
+    if(birthdayCount<50 && otherCount<50){
+
+        if(Math.random()<0.5){
+            birthdayCount++;
+            return randomItem(birthdayCategories);
+        }
+
+        otherCount++;
+        return randomItem(otherCategories);
+
+    }
+
+    if(birthdayCount>=50){
+        otherCount++;
+        return randomItem(otherCategories);
+    }
+
+    birthdayCount++;
+    return randomItem(birthdayCategories);
+}
+
+
+/* =========================================
+   DATE AND TIME
+========================================= */
+
+function formatDate(){
+    return new Date().toLocaleDateString("en-US",{
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    });
+}
+
+function formatTime(){
+    return new Date().toLocaleTimeString("en-US",{
+        hour:"numeric",
+        minute:"2-digit",
+        hour12:true
+    });
+}
+
+
+/* =========================================
+   DISPLAY ENGINE
+========================================= */
+
+const bookingContent=document.getElementById("bookingContent");
+const personName=document.getElementById("personName");
+const celebration=document.getElementById("celebration");
+const country=document.getElementById("country");
+const date=document.getElementById("date");
+const time=document.getElementById("time");
+const progressBar=document.getElementById("progressBar");
+const counter=document.getElementById("counter");
+
+let totalShown=0;
+let displayTimer=null;
+let progressTimer=null;
+
+function showBooking(){
+
+    if(getDateKey()!==today){
+        today=getDateKey();
+        used={date:today,people:[]};
+        birthdayCount=0;
+        otherCount=0;
+        saveUsed();
+    }
+
+    let person;
+    let attempts=0;
+
+    do{
+        person=generatePerson();
+        attempts++;
+    }while(used.people.includes(person.id)&&attempts<1000);
+
+    if(used.people.includes(person.id)){
+        return;
+    }
+
+    used.people.push(person.id);
+    saveUsed();
+
+    const category=chooseCelebration();
+
+    personName.textContent=person.name;
+    celebration.textContent=category;
+    country.textContent=person.country;
+    date.textContent=formatDate();
+    time.textContent=formatTime();
+
+    totalShown++;
+
+    counter.textContent="GLOBAL CELEBRATIONS · "+totalShown;
+
+    bookingContent.classList.remove("hidden");
+
+    progressBar.style.transition="none";
+    progressBar.style.width="0%";
+
+    setTimeout(()=>{
+        progressBar.style.transition="width 10s linear";
+        progressBar.style.width="100%";
+    },50);
+
+    clearTimeout(displayTimer);
+
+    displayTimer=setTimeout(()=>{
+
+        bookingContent.classList.add("hidden");
+
+        setTimeout(()=>{
+            scheduleNext();
+        },550);
+
+    },10000);
+
+}
+
+function scheduleNext(){
+
+    clearTimeout(displayTimer);
+
+    const delay= Math.floor(Math.random()*12000)+5000;
+
+    setTimeout(()=>{
+        showBooking();
+    },delay);
+
+}
+
+
+/* =========================================
+   DAILY RESET CHECK
+========================================= */
+
+setInterval(()=>{
+
+    if(getDateKey()!==today){
+
+        today=getDateKey();
+
+        used={
+            date:today,
+            people:[]
+        };
+
+        birthdayCount=0;
+        otherCount=0;
+
+        saveUsed();
+
+    }
+
+},30000);
+
+
+/* =========================================
+   START
+========================================= */
+
+showBooking();
+
+</script>
+
+</body>
+</html>
