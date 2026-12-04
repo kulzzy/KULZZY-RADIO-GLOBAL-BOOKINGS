@@ -28,7 +28,7 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:18px;
+    padding:15px;
 }
 
 .container{
@@ -39,12 +39,12 @@ body{
 
 .heading{
     text-align:center;
-    margin-bottom:32px;
+    margin-bottom:20px;
 }
 
 .heading h1{
     color:#f5c95b;
-    font-size:clamp(23px,6vw,37px);
+    font-size:clamp(25px,6vw,38px);
     font-weight:950;
     letter-spacing:1.5px;
     line-height:1.3;
@@ -53,10 +53,10 @@ body{
 
 .heading h2{
     color:#fff;
-    font-size:clamp(17px,4.5vw,25px);
+    font-size:clamp(18px,4.5vw,26px);
     font-weight:900;
     letter-spacing:2px;
-    margin-top:8px;
+    margin-top:6px;
 }
 
 .gold-line{
@@ -64,7 +64,7 @@ body{
     justify-content:center;
     align-items:center;
     gap:9px;
-    margin-top:17px;
+    margin-top:12px;
 }
 
 .gold-line span{
@@ -80,16 +80,18 @@ body{
     background:#e8b947;
 }
 
+/* SHARED PREMIUM BOOKING CARD */
+
 .booking-card{
     width:100%;
-    min-height:260px;
-    padding:25px 17px;
+    min-height:245px;
+    padding:23px 16px;
     border:1px solid rgba(238,193,83,.8);
     border-radius:20px;
     background:
     linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
     box-shadow:
-    0 20px 55px rgba(0,0,0,.4),
+    0 15px 40px rgba(0,0,0,.35),
     inset 0 0 25px rgba(255,255,255,.025);
     display:flex;
     align-items:center;
@@ -113,51 +115,52 @@ body{
     text-align:center;
     opacity:1;
     transform:translateY(0);
-    transition:opacity .5s ease,transform .5s ease;
+    transition:opacity .18s ease,transform .18s ease;
 }
 
 .booking-content.hidden{
     opacity:0;
-    transform:translateY(12px);
+    transform:translateY(5px);
 }
 
 .booking-kicker{
     color:#e6bd57;
-    font-size:10px;
+    font-size:11px;
     font-weight:950;
-    letter-spacing:2.5px;
-    margin-bottom:18px;
+    letter-spacing:2px;
+    margin-bottom:14px;
 }
 
 .booking-name{
     color:#ffcf59;
-    font-size:clamp(25px,7vw,39px);
+    font-size:clamp(27px,7vw,40px);
     font-weight:950;
     line-height:1.2;
     overflow-wrap:anywhere;
 }
 
 .booking-category{
-    margin-top:13px;
+    margin-top:12px;
     color:#fff;
-    font-size:clamp(14px,3.8vw,17px);
+    font-size:clamp(15px,4vw,19px);
     font-weight:800;
-    line-height:1.6;
+    line-height:1.5;
 }
 
 .booking-details{
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:10px;
-    margin-top:21px;
+    gap:9px;
+    margin-top:17px;
 }
 
 .detail{
-    color:#dce5f1;
-    font-size:13px;
+    color:#e5edf7;
+    font-size:14px;
     font-weight:800;
     letter-spacing:.3px;
+    line-height:1.5;
 }
 
 .detail strong{
@@ -167,7 +170,7 @@ body{
 .booking-progress{
     width:100%;
     height:3px;
-    margin-top:22px;
+    margin-top:19px;
     background:rgba(255,255,255,.1);
     border-radius:20px;
     overflow:hidden;
@@ -180,95 +183,167 @@ body{
 }
 
 .booking-counter{
-    margin-top:17px;
+    margin-top:11px;
+    margin-bottom:21px;
     text-align:center;
-    color:#8799b2;
-    font-size:10px;
+    color:#aabbd0;
+    font-size:11px;
     font-weight:800;
     letter-spacing:1.5px;
 }
-
 
 /* ALL TIME BOOKINGS */
 
 .real-section{
     width:100%;
-    margin-top:38px;
+    margin-top:0;
 }
 
 .real-heading{
     text-align:center;
     color:#f5c95b;
-    font-size:19px;
+    font-size:18px;
     font-weight:950;
-    letter-spacing:1px;
-    margin-bottom:17px;
+    letter-spacing:1.5px;
+    margin-bottom:12px;
 }
 
 .real-bookings{
-    display:grid;
-    gap:12px;
+    width:100%;
 }
 
 .real-booking{
-    padding:17px;
-    border:1px solid rgba(238,193,83,.45);
-    border-radius:13px;
-    background:linear-gradient(
-        145deg,
-        rgba(20,43,72,.98),
-        rgba(4,15,32,.99)
-    );
-    overflow-wrap:anywhere;
+    width:100%;
+    min-height:220px;
+    padding:22px 16px;
+    border:1px solid rgba(238,193,83,.8);
+    border-radius:20px;
+    background:
+    linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35),
+    inset 0 0 25px rgba(255,255,255,.025);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+}
+
+.real-booking:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:15%;
+    width:70%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#f5cb60,transparent);
+}
+
+.real-content{
+    width:100%;
+    opacity:1;
+    transform:translateY(0);
+    transition:opacity .18s ease,transform .18s ease;
+}
+
+.real-content.hidden{
+    opacity:0;
+    transform:translateY(5px);
+}
+
+.real-kicker{
+    color:#e6bd57;
+    font-size:10px;
+    font-weight:950;
+    letter-spacing:2px;
+    margin-bottom:13px;
 }
 
 .real-name{
     color:#ffcf59;
-    font-size:18px;
+    font-size:clamp(24px,6vw,35px);
     font-weight:950;
-    margin-bottom:11px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
 }
 
 .real-info{
-    color:#dce5f1;
-    font-size:12px;
-    line-height:1.9;
+    color:#e5edf7;
+    font-size:14px;
+    line-height:1.7;
     font-weight:700;
+    margin-top:10px;
+    overflow-wrap:anywhere;
 }
 
 .real-info strong{
     color:#f3ca69;
 }
 
-.real-empty{
-    text-align:center;
-    color:#8799b2;
-    font-size:13px;
-    padding:22px 12px;
-    border:1px solid rgba(238,193,83,.25);
-    border-radius:12px;
-    background:rgba(20,43,72,.55);
+.real-progress{
+    width:100%;
+    height:3px;
+    margin-top:19px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    overflow:hidden;
 }
 
+.real-progress-bar{
+    width:0%;
+    height:100%;
+    background:#f5c95b;
+}
+
+.real-counter{
+    margin-top:12px;
+    text-align:center;
+    color:#aabbd0;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.3px;
+}
+
+.real-empty,
 .real-error{
     text-align:center;
-    color:#ffc6a6;
-    font-size:12px;
-    padding:15px;
+    color:#dce5f1;
+    font-size:13px;
+    padding:25px 12px;
+    border:1px solid rgba(238,193,83,.45);
+    border-radius:16px;
+    background:linear-gradient(
+        145deg,
+        rgba(20,43,72,.98),
+        rgba(4,15,32,.99)
+    );
 }
 
 @media(max-width:380px){
+
+    body{
+        padding:11px;
+    }
+
     .booking-card{
-        padding:22px 12px;
+        padding:20px 12px;
     }
 
     .detail{
-        font-size:12px;
+        font-size:13px;
+    }
+
+    .real-booking{
+        padding:20px 12px;
     }
 }
 
 @media(prefers-reduced-motion:reduce){
-    .booking-content{
+
+    .booking-content,
+    .real-content{
         transition:none;
     }
 }
@@ -280,7 +355,9 @@ body{
 <main class="container">
 
     <header class="heading">
+
         <h1>KULZZY RADIO GLOBAL</h1>
+
         <h2>CELEBRATION BOOKINGS</h2>
 
         <div class="gold-line">
@@ -288,10 +365,11 @@ body{
             <b></b>
             <span></span>
         </div>
+
     </header>
 
 
-    <!-- ROTATING GLOBAL CELEBRATION DISPLAY -->
+    <!-- GLOBAL CELEBRATION DISPLAY -->
 
     <section class="booking-card">
 
@@ -345,9 +423,15 @@ body{
         </h3>
 
         <div class="real-bookings" id="realBookings">
+
             <div class="real-empty">
                 Loading bookings...
             </div>
+
+        </div>
+
+        <div class="real-counter" id="realCounter">
+            KULZZY RADIO · ALL TIME BOOKINGS
         </div>
 
     </section>
@@ -559,36 +643,20 @@ const allCountries=[
 
 
 /* =========================================
-   SPECIFIC CELEBRATION CATEGORIES
+   SPECIFIC CELEBRATION TYPES
 ========================================= */
 
 const birthdayCategories={
 
 "🎂 Birthday Celebration":[
-"1st Birthday",
-"5th Birthday",
-"10th Birthday",
-"13th Birthday",
-"16th Birthday",
-"18th Birthday",
-"21st Birthday",
-"25th Birthday",
-"30th Birthday",
-"35th Birthday",
-"40th Birthday",
-"45th Birthday",
-"50th Birthday",
-"55th Birthday",
-"60th Birthday",
-"65th Birthday",
-"70th Birthday",
-"75th Birthday",
-"80th Birthday",
-"85th Birthday",
-"90th Birthday",
-"95th Birthday",
-"100th Birthday",
-"Birthday Celebration"
+"1st Birthday","5th Birthday","10th Birthday",
+"13th Birthday","16th Birthday","18th Birthday",
+"21st Birthday","25th Birthday","30th Birthday",
+"35th Birthday","40th Birthday","45th Birthday",
+"50th Birthday","55th Birthday","60th Birthday",
+"65th Birthday","70th Birthday","75th Birthday",
+"80th Birthday","85th Birthday","90th Birthday",
+"95th Birthday","100th Birthday","Birthday Celebration"
 ],
 
 "🎂 Milestone Birthday":[
@@ -606,195 +674,127 @@ const birthdayCategories={
 const otherCategories={
 
 "💼 Career Celebration":[
-"New Job Appointment",
-"Career Milestone",
-"Work Anniversary",
-"Retirement Celebration",
-"Career Advancement",
+"New Job Appointment","Career Milestone","Work Anniversary",
+"Retirement Celebration","Career Advancement",
 "Successful Career Transition"
 ],
 
 "🎓 Academic Achievement":[
-"Graduation",
-"University Admission",
-"Scholarship Award",
-"Academic Excellence",
-"PhD Achievement",
-"Examination Success"
+"Graduation","University Admission","Scholarship Award",
+"Academic Excellence","PhD Achievement","Examination Success"
 ],
 
 "💍 Marriage Celebration":[
-"Wedding Celebration",
-"Engagement Celebration",
-"Wedding Anniversary",
-"Silver Wedding Anniversary",
-"Golden Wedding Anniversary",
-"Renewal of Vows"
+"Wedding Celebration","Engagement Celebration",
+"Wedding Anniversary","Silver Wedding Anniversary",
+"Golden Wedding Anniversary","Renewal of Vows"
 ],
 
 "👶 New Baby Celebration":[
-"Birth of a Baby",
-"Baby Naming Ceremony",
-"Newborn Celebration",
-"Baby's First Birthday",
-"Baby Milestone"
+"Birth of a Baby","Baby Naming Ceremony",
+"Newborn Celebration","Baby's First Birthday","Baby Milestone"
 ],
 
 "🏆 Recognition Celebration":[
-"Award Recognition",
-"Honorary Award",
-"Community Recognition",
-"Special Recognition",
-"Lifetime Achievement Award"
+"Award Recognition","Honorary Award","Community Recognition",
+"Special Recognition","Lifetime Achievement Award"
 ],
 
 "🏢 Business Success Celebration":[
-"Business Launch",
-"Business Anniversary",
-"Business Expansion",
-"Business Milestone",
-"Successful Business Deal",
-"New Business Branch"
+"Business Launch","Business Anniversary","Business Expansion",
+"Business Milestone","Successful Business Deal","New Business Branch"
 ],
 
 "🏡 Property Celebration":[
-"New House",
-"New Apartment",
-"Land Acquisition",
-"Property Investment",
-"Housewarming"
+"New House","New Apartment","Land Acquisition",
+"Property Investment","Housewarming"
 ],
 
 "💰 Financial Breakthrough Celebration":[
-"Financial Breakthrough",
-"Major Financial Achievement",
-"Investment Success",
-"Debt-Free Achievement",
-"Financial Independence"
+"Financial Breakthrough","Major Financial Achievement",
+"Investment Success","Debt-Free Achievement","Financial Independence"
 ],
 
 "🌟 Personal Achievement Celebration":[
-"Personal Milestone",
-"Long-Term Goal Achieved",
-"Dream Come True",
-"Personal Growth Achievement",
+"Personal Milestone","Long-Term Goal Achieved",
+"Dream Come True","Personal Growth Achievement",
 "Major Life Achievement"
 ],
 
 "🎵 Creative Achievement Celebration":[
-"Book Publication",
-"Music Release",
-"Film Release",
-"Artistic Achievement",
-"Creative Project Launch"
+"Book Publication","Music Release","Film Release",
+"Artistic Achievement","Creative Project Launch"
 ],
 
 "❤️ Family Celebration":[
-"Family Reunion",
-"Family Milestone",
-"Parents' Anniversary",
-"Family Achievement",
-"Special Family Gathering"
+"Family Reunion","Family Milestone","Parents' Anniversary",
+"Family Achievement","Special Family Gathering"
 ],
 
 "🌍 Leadership Celebration":[
-"Appointment to Leadership",
-"Election Victory",
-"Leadership Award",
-"Appointment to Office",
-"Leadership Milestone"
+"Appointment to Leadership","Election Victory",
+"Leadership Award","Appointment to Office","Leadership Milestone"
 ],
 
 "🌐 International Achievement Celebration":[
-"International Award",
-"International Recognition",
-"Global Achievement",
-"International Appointment",
-"Overseas Milestone"
+"International Award","International Recognition",
+"Global Achievement","International Appointment","Overseas Milestone"
 ],
 
 "📚 Professional Qualification Celebration":[
-"Professional Certification",
-"New Professional Licence",
-"Professional Membership",
-"Qualification Achievement",
+"Professional Certification","New Professional Licence",
+"Professional Membership","Qualification Achievement",
 "Specialist Qualification"
 ],
 
 "🥇 Sports Victory Celebration":[
-"Tournament Victory",
-"Championship Win",
-"Personal Sports Record",
-"Team Achievement",
-"Sports Award"
+"Tournament Victory","Championship Win","Personal Sports Record",
+"Team Achievement","Sports Award"
 ],
 
 "🎯 Personal Victory Celebration":[
-"Overcoming a Challenge",
-"Major Personal Victory",
-"Completing a Difficult Journey",
-"Achieving a Long-Term Goal"
+"Overcoming a Challenge","Major Personal Victory",
+"Completing a Difficult Journey","Achieving a Long-Term Goal"
 ],
 
 "🚀 New Beginning Celebration":[
-"Moving to a New City",
-"Starting a New Journey",
-"New Home",
-"New Opportunity",
-"New Chapter in Life"
+"Moving to a New City","Starting a New Journey",
+"New Home","New Opportunity","New Chapter in Life"
 ],
 
 "💡 Entrepreneurship Celebration":[
-"Startup Launch",
-"Entrepreneurial Milestone",
-"First Major Customer",
-"Business Breakthrough",
-"Successful Startup"
+"Startup Launch","Entrepreneurial Milestone",
+"First Major Customer","Business Breakthrough","Successful Startup"
 ],
 
 "🏗️ Project Achievement Celebration":[
-"Project Completion",
-"Successful Project Launch",
-"Major Project Milestone",
-"Project Recognition"
+"Project Completion","Successful Project Launch",
+"Major Project Milestone","Project Recognition"
 ],
 
 "🤝 Reunion Celebration":[
-"School Reunion",
-"University Reunion",
-"Friends Reunion",
-"Family Reunion",
-"Class Reunion"
+"School Reunion","University Reunion","Friends Reunion",
+"Family Reunion","Class Reunion"
 ],
 
 "📈 Promotion Celebration":[
-"Workplace Promotion",
-"Leadership Promotion",
-"New Position",
-"Professional Advancement"
+"Workplace Promotion","Leadership Promotion",
+"New Position","Professional Advancement"
 ],
 
 "😊 Everyday Happiness Celebration":[
-"Special Happy Moment",
-"Personal Good News",
-"Wonderful Life Experience",
-"Unexpected Happiness",
-"Special Appreciation"
+"Special Happy Moment","Personal Good News",
+"Wonderful Life Experience","Unexpected Happiness","Special Appreciation"
 ],
 
 "🌿 Health & Wellness Celebration":[
-"Wellness Milestone",
-"Fitness Achievement",
-"Recovery Milestone",
-"Healthy Lifestyle Achievement"
+"Wellness Milestone","Fitness Achievement",
+"Recovery Milestone","Healthy Lifestyle Achievement"
 ],
 
 "✈️ Travel & Adventure Celebration":[
-"First International Trip",
-"Dream Holiday",
-"Travel Milestone",
-"Adventure Achievement",
-"Successful Journey"
+"First International Trip","Dream Holiday",
+"Travel Milestone","Adventure Achievement","Successful Journey"
 ]
 
 };
@@ -880,14 +880,17 @@ function generatePerson(){
     }else{
 
         const fallback={
+
             male:[
                 "Alex","Daniel","Michael","David",
                 "Samuel","James","Adam","John"
             ],
+
             female:[
                 "Maria","Sarah","Anna","Grace",
                 "Emily","Sophia","Amelia","Elena"
             ]
+
         };
 
         personName=randomItem(fallback[gender]);
@@ -977,7 +980,7 @@ function formatTime(){
 
 
 /* =========================================
-   ROTATING DISPLAY ENGINE
+   FAST GLOBAL DISPLAY ENGINE
 ========================================= */
 
 const bookingContent=document.getElementById("bookingContent");
@@ -993,9 +996,9 @@ const counter=document.getElementById("counter");
 
 let totalShown=0;
 let displayTimer=null;
-let nextTimer=null;
 
-const DISPLAY_DURATION=10000;
+const DISPLAY_DURATION=6500;
+const TRANSITION_DURATION=180;
 
 
 function showBooking(){
@@ -1062,14 +1065,10 @@ function showBooking(){
 
     requestAnimationFrame(()=>{
 
-        requestAnimationFrame(()=>{
+        progressBar.style.transition=
+            "width "+(DISPLAY_DURATION/1000)+"s linear";
 
-            progressBar.style.transition=
-                "width "+(DISPLAY_DURATION/1000)+"s linear";
-
-            progressBar.style.width="100%";
-
-        });
+        progressBar.style.width="100%";
 
     });
 
@@ -1081,32 +1080,17 @@ function showBooking(){
 
         setTimeout(()=>{
 
-            scheduleNext();
+            showBooking();
 
-        },550);
+        },TRANSITION_DURATION);
 
     },DISPLAY_DURATION);
 
 }
 
 
-function scheduleNext(){
-
-    clearTimeout(nextTimer);
-
-    const delay=Math.floor(Math.random()*12000)+5000;
-
-    nextTimer=setTimeout(()=>{
-
-        showBooking();
-
-    },delay);
-
-}
-
-
 /* =========================================
-   DAILY RESET
+   DAILY RESET CHECK
 ========================================= */
 
 setInterval(()=>{
@@ -1127,7 +1111,7 @@ setInterval(()=>{
 },30000);
 
 
-/* START ROTATION IMMEDIATELY */
+/* START IMMEDIATELY */
 
 showBooking();
 
@@ -1136,22 +1120,29 @@ showBooking();
 
 <!-- =========================================
      FIREBASE ALL TIME BOOKINGS
+     ONE BOOKING AT A TIME
 ========================================= -->
 
 <script type="module">
 
-import {
-    initializeApp,
-    getApps
-}
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
     getDatabase,
     ref,
-    onValue
+    onValue,
+    query,
+    orderByChild,
+    limitToLast
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+import {
+    getAuth,
+    signInAnonymously
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
 /* FIREBASE CONFIGURATION */
@@ -1177,50 +1168,32 @@ const firebaseConfig={
 };
 
 
-/* INITIALIZE FIREBASE */
+/* SEPARATE FIREBASE APP */
 
-const existingApp=getApps().find(
-    app=>app.name==="kulzzyGlobalCelebrationDisplay"
-);
-
-const app=existingApp||initializeApp(
+const app=initializeApp(
     firebaseConfig,
     "kulzzyGlobalCelebrationDisplay"
 );
 
 const db=getDatabase(app);
+const auth=getAuth(app);
 
 const realBookings=document.getElementById("realBookings");
+const realCounter=document.getElementById("realCounter");
 
 
-/* FORMAT BOOKING DATE */
+/* DISPLAY SETTINGS */
 
-function formatBookingDate(value){
+const REAL_DISPLAY_DURATION=6000;
+const REAL_TRANSITION_DURATION=180;
 
-    if(!value){
-        return "Date not available";
-    }
-
-    const parts=String(value).split("-");
-
-    if(parts.length!==3){
-        return String(value);
-    }
-
-    return new Date(
-        Number(parts[0]),
-        Number(parts[1])-1,
-        Number(parts[2])
-    ).toLocaleDateString("en-US",{
-        day:"numeric",
-        month:"long",
-        year:"numeric"
-    });
-
-}
+let allRealBookings=[];
+let currentRealIndex=0;
+let realDisplayTimer=null;
+let realDisplayStarted=false;
 
 
-/* CREATE BOOKING DETAILS */
+/* CREATE SAFE TEXT ELEMENT */
 
 function addInfo(card,label,value){
 
@@ -1244,11 +1217,209 @@ function addInfo(card,label,value){
 }
 
 
-/* DISPLAY GENUINE BOOKINGS */
+/* FORMAT BOOKING DATE */
+
+function formatBookingDate(value){
+
+    if(!value){
+        return "Date not available";
+    }
+
+    const parts=String(value).split("-");
+
+    if(parts.length!==3){
+        return String(value);
+    }
+
+    const parsed=new Date(
+        Number(parts[0]),
+        Number(parts[1])-1,
+        Number(parts[2])
+    );
+
+    return parsed.toLocaleDateString("en-US",{
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+
+}
+
+
+/* SHOW EMPTY STATE */
+
+function showRealEmpty(message){
+
+    clearTimeout(realDisplayTimer);
+
+    realBookings.replaceChildren();
+
+    const empty=document.createElement("div");
+
+    empty.className="real-empty";
+
+    empty.textContent=message;
+
+    realBookings.appendChild(empty);
+
+    realCounter.textContent="KULZZY RADIO · ALL TIME BOOKINGS";
+
+}
+
+
+/* PREPARE ONE BOOKING CARD */
+
+function createRealBookingCard(booking){
+
+    const card=document.createElement("article");
+
+    card.className="real-booking";
+
+    const content=document.createElement("div");
+
+    content.className="real-content";
+
+    const kicker=document.createElement("div");
+
+    kicker.className="real-kicker";
+
+    kicker.textContent="KULZZY RADIO · CONFIRMED BOOKING DISPLAY";
+
+    content.appendChild(kicker);
+
+
+    const name=document.createElement("div");
+
+    name.className="real-name";
+
+    name.textContent=booking.celebrantName||"Celebrant";
+
+    content.appendChild(name);
+
+
+    addInfo(
+        content,
+        "CELEBRATION",
+        booking.celebrationType
+    );
+
+
+    addInfo(
+        content,
+        "CELEBRATION TYPE",
+        booking.celebrationSubcategory||
+        booking.celebrationDetails
+    );
+
+
+    addInfo(
+        content,
+        "COUNTRY",
+        booking.country
+    );
+
+
+    addInfo(
+        content,
+        "DATE",
+        formatBookingDate(booking.announcementDate)
+    );
+
+
+    const progress=document.createElement("div");
+
+    progress.className="real-progress";
+
+    const bar=document.createElement("div");
+
+    bar.className="real-progress-bar";
+
+    progress.appendChild(bar);
+
+    card.appendChild(content);
+
+    card.appendChild(progress);
+
+    return {
+        card,
+        content,
+        bar
+    };
+
+}
+
+
+/* DISPLAY THE CURRENT REAL BOOKING */
+
+function showRealBooking(){
+
+    if(allRealBookings.length===0){
+
+        showRealEmpty("No real bookings available yet.");
+
+        return;
+
+    }
+
+    const booking=allRealBookings[currentRealIndex];
+
+    const display=createRealBookingCard(booking);
+
+    realBookings.replaceChildren(display.card);
+
+    realCounter.textContent=
+        "ALL TIME BOOKINGS · "+
+        (currentRealIndex+1)+
+        " OF "+
+        allRealBookings.length;
+
+
+    requestAnimationFrame(()=>{
+
+        display.bar.style.transition="none";
+
+        display.bar.style.width="0%";
+
+        requestAnimationFrame(()=>{
+
+            display.bar.style.transition=
+                "width "+(REAL_DISPLAY_DURATION/1000)+"s linear";
+
+            display.bar.style.width="100%";
+
+        });
+
+    });
+
+
+    clearTimeout(realDisplayTimer);
+
+    realDisplayTimer=setTimeout(()=>{
+
+        display.content.classList.add("hidden");
+
+        setTimeout(()=>{
+
+            currentRealIndex++;
+
+            if(currentRealIndex>=allRealBookings.length){
+
+                currentRealIndex=0;
+
+            }
+
+            showRealBooking();
+
+        },REAL_TRANSITION_DURATION);
+
+    },REAL_DISPLAY_DURATION);
+
+}
+
+
+/* UPDATE BOOKINGS FROM FIREBASE */
 
 function displayRealBookings(data){
-
-    realBookings.innerHTML="";
 
     const bookings=Object.entries(data||{})
 
@@ -1271,108 +1442,100 @@ function displayRealBookings(data){
         });
 
 
-    if(bookings.length===0){
+    allRealBookings=bookings.map(([id,booking])=>({
 
-        const empty=document.createElement("div");
+        id,
 
-        empty.className="real-empty";
+        ...booking
 
-        empty.textContent="No bookings available yet.";
+    }));
 
-        realBookings.appendChild(empty);
+
+    if(allRealBookings.length===0){
+
+        showRealEmpty("No real bookings available yet.");
 
         return;
 
     }
 
 
-    bookings.forEach(([id,booking])=>{
+    /* START WITH THE LATEST BOOKING */
 
-        const card=document.createElement("article");
+    currentRealIndex=0;
 
-        card.className="real-booking";
-
-
-        const name=document.createElement("div");
-
-        name.className="real-name";
-
-        name.textContent=booking.celebrantName;
-
-        card.appendChild(name);
-
-
-        addInfo(
-            card,
-            "CELEBRATION",
-            booking.celebrationType
-        );
-
-
-        addInfo(
-            card,
-            "CELEBRATION TYPE",
-            booking.celebrationSubcategory||
-            booking.celebrationDetails
-        );
-
-
-        addInfo(
-            card,
-            "COUNTRY",
-            booking.country
-        );
-
-
-        addInfo(
-            card,
-            "DATE",
-            formatBookingDate(booking.announcementDate)
-        );
-
-
-        realBookings.appendChild(card);
-
-    });
+    showRealBooking();
 
 }
 
 
-/* CONNECT TO FIREBASE DATABASE */
+/* FIREBASE CONNECTION */
 
-realBookings.innerHTML=
-    '<div class="real-empty">Connecting to bookings...</div>';
+async function loadRealBookings(){
+
+    try{
+
+        if(!auth.currentUser){
+
+            await signInAnonymously(auth);
+
+        }
+
+        const bookingsQuery=query(
+
+            ref(db,"birthdayWishes"),
+
+            orderByChild("createdAt"),
+
+            limitToLast(100)
+
+        );
 
 
-onValue(
+        onValue(
 
-    ref(db,"birthdayWishes"),
+            bookingsQuery,
 
-    snapshot=>{
+            snapshot=>{
 
-        displayRealBookings(snapshot.val());
+                displayRealBookings(snapshot.val());
 
-    },
+            },
 
-    error=>{
+            error=>{
 
-        console.error("Firebase booking error:",error);
+                console.error(
+                    "Real bookings display error:",
+                    error
+                );
 
-        realBookings.innerHTML="";
+                showRealEmpty(
+                    "Real bookings are temporarily unavailable."
+                );
 
-        const errorBox=document.createElement("div");
+            }
 
-        errorBox.className="real-error";
+        );
 
-        errorBox.textContent=
-            "Unable to load bookings: "+
-            (error.code||error.message||"Connection error");
+    }catch(error){
 
-        realBookings.appendChild(errorBox);
+        console.error(
+            "Firebase connection error:",
+            error
+        );
+
+        showRealEmpty(
+            "Unable to connect to the bookings database."
+        );
 
     }
 
-);
+}
+
+
+/* START FIREBASE INDEPENDENTLY */
+
+loadRealBookings();
 
 </script>
 
