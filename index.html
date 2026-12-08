@@ -1297,42 +1297,321 @@ function generatePerson(){
 
     const country=randomItem([
         ...Object.keys(names),
-        ...allCountries
-    ]);
+        .../* =========================================
+   GLOBAL DAILY NAME MEMORY
+   Prevent repeated full names worldwide
+========================================= */
 
-    const gender=Math.random()<0.5?"male":"female";
+function getDateKey(){
 
-    let personName;
+    const d=new Date();
 
-    if(names[country]){
+    return d.getFullYear()+"-"+
+        (d.getMonth()+1)+"-"+
+        d.getDate();
 
-        personName=randomItem(names[country][gender]);
+}
 
-    }else{
+let today=getDateKey();
 
-        const fallback={
+function loadUsed(){
 
-            male:[
-                "Alex","Daniel","Michael","David",
-                "Samuel","James","Adam","John"
-            ],
+    try{
 
-            female:[
-                "Maria","Sarah","Anna","Grace",
-                "Emily","Sophia","Amelia","Elena"
-            ]
+        const saved=JSON.parse(
+            localStorage.getItem("kulzzy_global_used")||"{}"
+        );
 
+        if(saved.date!==today){
+
+            return {
+                date:today,
+                people:[],
+                firstNames:[]
+            };
+
+        }
+
+        return {
+            date:today,
+            people:saved.people||[],
+            firstNames:saved.firstNames||[]
         };
 
-        personName=randomItem(fallback[gender]);
+    }catch(e){
+
+        return {
+            date:today,
+            people:[],
+            firstNames:[]
+        };
 
     }
 
+}
+
+let used=loadUsed();
+
+function saveUsed(){
+
+    try{
+
+        localStorage.setItem(
+            "kulzzy_global_used",
+            JSON.stringify(used)
+        );
+
+    }catch(e){
+
+        console.warn("Name memory storage unavailable.");
+
+    }
+
+}
+
+
+/* =========================================
+   RANDOM NAME GENERATOR
+========================================= */
+
+function randomItem(array){
+
+    return array[
+        Math.floor(Math.random()*array.length)
+    ];
+
+}
+
+
+/* COUNTRY NAME POOL */
+
+function getCountryPool(country){
+
+    if(globalNamePools[country]){
+
+        return globalNamePools[country];
+
+    }
+
+    if(names[country]){
+
+        const male=names[country].male.map(n=>n.split(" ")[0]);
+
+        const female=names[country].female.map(n=>n.split(" ")[0]);
+
+        const surnames=[...new Set(
+            [
+                ...names[country].male,
+                ...names[country].female
+            ].map(n=>n.split(" ").slice(-1)[0])
+        )];
+
+        return {
+            male,
+            female,
+            middle:surnames,
+            surname:surnames
+        };
+
+    }
+
+    /* Regional fallback for countries
+       without a dedicated expanded pool */
+
+    const african=[
+        "Abena","Kwame","Amani","Zawadi","Amara",
+        "Kofi","Nala","Baraka","Imani","Jabari"
+    ];
+
+    const asian=[
+        "Aarav","Mei","Hana","Ravi","Anika",
+        "Jun","Yuki","Amir","Sora","Kiran"
+    ];
+
+    const european=[
+        "Luca","Elena","Mateo","Freya","Nikolai",
+        "Mila","Adrian","Sofia","Leon","Alina"
+    ];
+
+    const pool=african.concat(asian,european);
+
     return {
-        name:personName,
-        country:country,
-        gender:gender,
-        id:personName+"|"+country
+        male:pool,
+        female:pool,
+        middle:pool,
+        surname:pool
+    };
+
+}
+
+
+/* NATIVE SCRIPT SUPPORT */
+
+const nativeNamePools={
+
+"China":{
+male:["伟","浩","明","俊","杰","宇","晨"],
+female:["美","月","静","雪","欣","婷","兰"]
+},
+
+"Japan":{
+male:["陽翔","悠真","蓮","湊","大翔"],
+female:["陽葵","凛","結衣","咲良","葵"]
+},
+
+"India":{
+male:["आरव","विवान","अर्जुन","ईशान"],
+female:["आध्या","अनन्या","दिया","मीरा"]
+},
+
+"Egypt":{
+male:["عمر","أحمد","يوسف","كريم"],
+female:["مريم","نور","ليلى","سلمى"]
+},
+
+"Saudi Arabia":{
+male:["فيصل","عبدالله","عمر","خالد"],
+female:["نورة","عائشة","ليان","مريم"]
+},
+
+"Russia":{
+male:["Александр","Дмитрий","Максим","Иван"],
+female:["Анастасия","Мария","София","Елена"]
+},
+
+"South Korea":{
+male:["민준","서준","도윤","예준"],
+female:["서연","서윤","지우","하은"]
+},
+
+"Greece":{
+male:["Γιώργος","Νίκος","Δημήτρης","Κωνσταντίνος"],
+female:["Μαρία","Ελένη","Σοφία","Αναστασία"]
+}
+
+};
+
+
+/* NAME NORMALIZATION */
+
+function normalizeName(name){
+
+    return name
+        .normalize("NFKC")
+        .toLocaleLowerCase()
+        .replace(/[^\p{L}\p{N}]/gu,"");
+
+}
+
+
+/* CREATE UNIQUE PERSON */
+
+function generatePerson(){
+
+    const countries=[
+        ...Object.keys(globalNamePools),
+        ...Object.keys(names),
+        ...allCountries
+    ];
+
+    const uniqueCountries=[...new Set(countries)];
+
+    for(let attempt=0;attempt<5000;attempt++){
+
+        const country=randomItem(uniqueCountries);
+
+        const gender=Math.random()<0.5?"male":"female";
+
+        const pool=getCountryPool(country);
+
+        const first=randomItem(pool[gender]);
+
+        const middle=randomItem(
+            pool.middle||pool.surname
+        );
+
+        const last=randomItem(pool.surname);
+
+        /* Different name structures */
+
+        let fullName;
+
+        if(country==="Indonesia"&&Math.random()<0.3){
+
+            fullName=first+" "+last;
+
+        }else if(
+            ["China","Japan","South Korea"].includes(country)
+        ){
+
+            fullName=last+" "+first;
+
+        }else{
+
+            fullName=first+" "+middle+" "+last;
+
+        }
+
+        const id=normalizeName(fullName);
+
+        /* Global duplicate protection:
+           Country is deliberately NOT included. */
+
+        if(used.people.includes(id)){
+
+            continue;
+
+        }
+
+        /* Avoid repeating first names unnecessarily */
+
+        const normalizedFirst=normalizeName(first);
+
+        const nativePool=nativeNamePools[country];
+
+        const nativeName=nativePool
+            ?randomItem(nativePool[gender])
+            :null;
+
+        used.people.push(id);
+
+        if(!used.firstNames.includes(normalizedFirst)){
+
+            used.firstNames.push(normalizedFirst);
+
+        }
+
+        saveUsed();
+
+        return {
+
+            name:nativeName
+                ?fullName+" ("+nativeName+")"
+                :fullName,
+
+            country:country,
+
+            gender:gender,
+
+            id:id
+
+        };
+
+    }
+
+    /* If the daily pool becomes exhausted,
+       keep generating unique combinations. */
+
+    return {
+
+        name:"Global Celebrant "+Date.now(),
+
+        country:"International",
+
+        gender:"male",
+
+        id:"global-"+Date.now()
+
     };
 
 }
