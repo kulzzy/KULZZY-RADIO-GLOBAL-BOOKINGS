@@ -7,18 +7,8 @@
 <title>KULZZY RADIO GLOBAL CELEBRATION BOOKINGS</title>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html,body{
-    width:100%;
-    min-height:100%;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;font-family:Arial,Helvetica,sans-serif}
 body{
     min-height:100vh;
     background:
@@ -30,1668 +20,688 @@ body{
     justify-content:center;
     padding:15px;
 }
-
-.container{
-    width:100%;
-    max-width:650px;
-    margin:auto;
-}
-
-.heading{
-    text-align:center;
-    margin-bottom:20px;
-}
-
+.container{width:100%;max-width:650px;margin:auto}
+.heading{text-align:center;margin-bottom:20px}
 .heading h1{
-    color:#f5c95b;
-    font-size:clamp(25px,6vw,38px);
-    font-weight:950;
-    letter-spacing:1.5px;
-    line-height:1.3;
-    text-shadow:0 3px 15px rgba(245,201,91,.2);
+    color:#f5c95b;font-size:clamp(25px,6vw,38px);
+    font-weight:950;letter-spacing:1.5px;line-height:1.3;
+    text-shadow:0 3px 15px rgba(245,201,91,.2)
 }
-
 .heading h2{
-    color:#fff;
-    font-size:clamp(18px,4.5vw,26px);
-    font-weight:900;
-    letter-spacing:2px;
-    margin-top:6px;
+    color:#fff;font-size:clamp(18px,4.5vw,26px);
+    font-weight:900;letter-spacing:2px;margin-top:6px
 }
+.gold-line{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:12px}
+.gold-line span{width:55px;height:2px;background:#e8b947}
+.gold-line b{width:8px;height:8px;border-radius:50%;background:#e8b947}
 
-.gold-line{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:9px;
-    margin-top:12px;
+.booking-card,.real-booking{
+    width:100%;padding:23px 16px;
+    border:1px solid rgba(238,193,83,.8);
+    border-radius:20px;
+    background:linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
+    box-shadow:0 15px 40px rgba(0,0,0,.35),inset 0 0 25px rgba(255,255,255,.025);
+    position:relative;overflow:hidden
 }
-
-.gold-line span{
-    width:55px;
-    height:2px;
-    background:#e8b947;
-}
-
-.gold-line b{
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:#e8b947;
-}
-
-/* GLOBAL CELEBRATION CARD */
-
 .booking-card{
-    width:100%;
-    min-height:245px;
-    padding:23px 16px;
-    border:1px solid rgba(238,193,83,.8);
-    border-radius:20px;
-    background:
-    linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
-    box-shadow:
-    0 15px 40px rgba(0,0,0,.35),
-    inset 0 0 25px rgba(255,255,255,.025);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    overflow:hidden;
+    min-height:245px;display:flex;align-items:center;justify-content:center
 }
-
-.booking-card:before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:15%;
-    width:70%;
-    height:2px;
-    background:linear-gradient(90deg,transparent,#f5cb60,transparent);
+.booking-card:before,.real-booking:before{
+    content:"";position:absolute;top:0;left:15%;width:70%;height:2px;
+    background:linear-gradient(90deg,transparent,#f5cb60,transparent)
 }
-
-.booking-content{
-    width:100%;
-    text-align:center;
-    opacity:1;
-    transform:translateY(0);
-    transition:opacity .18s ease,transform .18s ease;
+.booking-content,.real-content{
+    width:100%;text-align:center;opacity:1;transform:translateY(0);
+    transition:opacity .18s ease,transform .18s ease
 }
-
-.booking-content.hidden{
-    opacity:0;
-    transform:translateY(5px);
+.booking-content.hidden,.real-content.hidden{opacity:0;transform:translateY(5px)}
+.booking-kicker,.real-kicker{
+    color:#e6bd57;font-size:11px;font-weight:950;
+    letter-spacing:2px;margin-bottom:14px
 }
-
-.booking-kicker{
-    color:#e6bd57;
-    font-size:11px;
-    font-weight:950;
-    letter-spacing:2px;
-    margin-bottom:14px;
+.booking-name,.real-name{
+    color:#ffcf59;font-size:clamp(27px,7vw,40px);
+    font-weight:950;line-height:1.2;overflow-wrap:anywhere
 }
-
-.booking-name{
-    color:#ffcf59;
-    font-size:clamp(27px,7vw,40px);
-    font-weight:950;
-    line-height:1.2;
-    overflow-wrap:anywhere;
-}
-
 .booking-category{
-    margin-top:12px;
-    color:#fff;
-    font-size:clamp(15px,4vw,19px);
-    font-weight:800;
-    line-height:1.5;
+    margin-top:12px;color:#fff;font-size:clamp(15px,4vw,19px);
+    font-weight:800;line-height:1.5
 }
-
-.booking-details{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:9px;
-    margin-top:17px;
+.booking-details{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:17px}
+.detail{color:#e5edf7;font-size:14px;font-weight:800;letter-spacing:.3px;line-height:1.5}
+.detail strong,.real-info strong{color:#f3ca69}
+.booking-progress,.real-progress{
+    width:100%;height:3px;margin-top:19px;
+    background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden
 }
-
-.detail{
-    color:#e5edf7;
-    font-size:14px;
-    font-weight:800;
-    letter-spacing:.3px;
-    line-height:1.5;
-}
-
-.detail strong{
-    color:#f3ca69;
-}
-
-.booking-progress{
-    width:100%;
-    height:3px;
-    margin-top:19px;
-    background:rgba(255,255,255,.1);
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.progress-bar{
-    width:0%;
-    height:100%;
-    background:#f5c95b;
-}
-
+.progress-bar,.real-progress-bar{width:0%;height:100%;background:#f5c95b}
 .booking-counter{
-    margin-top:11px;
-    margin-bottom:21px;
-    text-align:center;
-    color:#aabbd0;
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:1.5px;
+    margin-top:11px;margin-bottom:21px;text-align:center;
+    color:#aabbd0;font-size:11px;font-weight:800;letter-spacing:1.5px
 }
-
-/* ALL TIME BOOKINGS */
-
-.real-section{
-    width:100%;
-    margin-top:0;
-}
-
+.real-section{width:100%;margin-top:0}
 .real-heading{
-    text-align:center;
-    color:#f5c95b;
-    font-size:18px;
-    font-weight:950;
-    letter-spacing:1.5px;
-    margin-bottom:12px;
+    text-align:center;color:#f5c95b;font-size:18px;
+    font-weight:950;letter-spacing:1.5px;margin-bottom:12px
 }
-
-.real-bookings{
-    width:100%;
-}
-
 .real-booking{
-    width:100%;
-    min-height:220px;
-    padding:22px 16px;
-    border:1px solid rgba(238,193,83,.8);
-    border-radius:20px;
-    background:
-    linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99));
-    box-shadow:
-    0 15px 40px rgba(0,0,0,.35),
-    inset 0 0 25px rgba(255,255,255,.025);
-    position:relative;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    text-align:center;
+    min-height:220px;display:flex;flex-direction:column;
+    justify-content:center;text-align:center
 }
-
-.real-booking:before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:15%;
-    width:70%;
-    height:2px;
-    background:linear-gradient(90deg,transparent,#f5cb60,transparent);
-}
-
-.real-content{
-    width:100%;
-    opacity:1;
-    transform:translateY(0);
-    transition:opacity .18s ease,transform .18s ease;
-}
-
-.real-content.hidden{
-    opacity:0;
-    transform:translateY(5px);
-}
-
-.real-kicker{
-    color:#e6bd57;
-    font-size:10px;
-    font-weight:950;
-    letter-spacing:2px;
-    margin-bottom:13px;
-}
-
-.real-name{
-    color:#ffcf59;
-    font-size:clamp(24px,6vw,35px);
-    font-weight:950;
-    line-height:1.2;
-    overflow-wrap:anywhere;
-}
-
+.real-kicker{font-size:10px;margin-bottom:13px}
+.real-name{font-size:clamp(24px,6vw,35px)}
 .real-info{
-    color:#e5edf7;
-    font-size:14px;
-    line-height:1.7;
-    font-weight:700;
-    margin-top:10px;
-    overflow-wrap:anywhere;
+    color:#e5edf7;font-size:14px;line-height:1.7;
+    font-weight:700;margin-top:10px;overflow-wrap:anywhere
 }
-
-.real-info strong{
-    color:#f3ca69;
-}
-
-.real-progress{
-    width:100%;
-    height:3px;
-    margin-top:19px;
-    background:rgba(255,255,255,.1);
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.real-progress-bar{
-    width:0%;
-    height:100%;
-    background:#f5c95b;
-}
-
 .real-counter{
-    margin-top:12px;
-    text-align:center;
-    color:#aabbd0;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.3px;
+    margin-top:12px;text-align:center;color:#aabbd0;
+    font-size:10px;font-weight:800;letter-spacing:1.3px
 }
-
-.real-empty,
-.real-error{
-    text-align:center;
-    color:#dce5f1;
-    font-size:13px;
-    padding:25px 12px;
-    border:1px solid rgba(238,193,83,.45);
-    border-radius:16px;
-    background:linear-gradient(
-        145deg,
-        rgba(20,43,72,.98),
-        rgba(4,15,32,.99)
-    );
+.real-empty,.real-error{
+    text-align:center;color:#dce5f1;font-size:13px;padding:25px 12px;
+    border:1px solid rgba(238,193,83,.45);border-radius:16px;
+    background:linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99))
 }
-
 @media(max-width:380px){
-
-    body{
-        padding:11px;
-    }
-
-    .booking-card{
-        padding:20px 12px;
-    }
-
-    .detail{
-        font-size:13px;
-    }
-
-    .real-booking{
-        padding:20px 12px;
-    }
+    body{padding:11px}
+    .booking-card,.real-booking{padding:20px 12px}
+    .detail{font-size:13px}
 }
-
 @media(prefers-reduced-motion:reduce){
-
-    .booking-content,
-    .real-content{
-        transition:none;
-    }
+    .booking-content,.real-content{transition:none}
 }
 </style>
 </head>
 
 <body>
-
 <main class="container">
 
 <header class="heading">
-
     <h1>KULZZY RADIO GLOBAL</h1>
-
     <h2>CELEBRATION BOOKINGS</h2>
-
-    <div class="gold-line">
-        <span></span>
-        <b></b>
-        <span></span>
-    </div>
-
+    <div class="gold-line"><span></span><b></b><span></span></div>
 </header>
 
-<!-- GLOBAL CELEBRATION DISPLAY -->
-
 <section class="booking-card">
-
     <div class="booking-content" id="bookingContent">
-
-        <div class="booking-kicker">
-            KULZZY RADIO · GLOBAL COMMUNITY
-        </div>
-
-        <div class="booking-name" id="personName">
-            Loading...
-        </div>
-
+        <div class="booking-kicker">KULZZY RADIO · GLOBAL COMMUNITY</div>
+        <div class="booking-name" id="personName">Loading...</div>
         <div class="booking-category" id="celebration"></div>
-
         <div class="booking-details">
-
-            <div class="detail">
-                🌍 COUNTRY: <strong id="country"></strong>
-            </div>
-
-            <div class="detail">
-                📅 DATE: <strong id="date"></strong>
-            </div>
-
-            <div class="detail">
-                🕒 TIME: <strong id="time"></strong>
-            </div>
-
+            <div class="detail">🌍 COUNTRY: <strong id="country"></strong></div>
+            <div class="detail">📅 DATE: <strong id="date"></strong></div>
+            <div class="detail">🕒 TIME: <strong id="time"></strong></div>
         </div>
-
-        <div class="booking-progress">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-
+        <div class="booking-progress"><div class="progress-bar" id="progressBar"></div></div>
     </div>
-
 </section>
 
-<div class="booking-counter" id="counter">
-    GLOBAL CELEBRATIONS
-</div>
-
-<!-- ALL TIME BOOKINGS -->
+<div class="booking-counter" id="counter">GLOBAL CELEBRATIONS</div>
 
 <section class="real-section">
-
-    <h3 class="real-heading">
-        ALL TIME BOOKINGS
-    </h3>
-
+    <h3 class="real-heading">ALL TIME BOOKINGS</h3>
     <div class="real-bookings" id="realBookings">
-
-        <div class="real-empty">
-            Loading bookings...
-        </div>
-
+        <div class="real-empty">Loading bookings...</div>
     </div>
-
-    <div class="real-counter" id="realCounter">
-        KULZZY RADIO · ALL TIME BOOKINGS
-    </div>
-
+    <div class="real-counter" id="realCounter">KULZZY RADIO · ALL TIME BOOKINGS</div>
 </section>
 
 </main>
 
 <script>
-
 /* =========================================
-   GLOBAL NAME DATABASE
+   GLOBAL COUNTRY NAME DATABASE
 ========================================= */
 
 const names={
-
 "Nigeria":{
 male:["Chinedu Okafor","Emeka Nwosu","Tunde Adeyemi","Ibrahim Musa","Oluwaseun Bello","Chukwuemeka Obi","Yusuf Abdullahi","Kelechi Eze","Femi Oladipo","David Ekanem"],
 female:["Amara Okafor","Ngozi Eze","Chioma Nwosu","Aisha Bello","Adaeze Obi","Funmi Adeyemi","Zainab Musa","Nneka Okoro","Tomiwa James","Ifeoma Umeh"]
 },
-
 "Brazil":{
 male:["Gabriel Silva","Lucas Santos","Mateus Oliveira","Pedro Costa","Rafael Souza","Joao Pereira","Bruno Rodrigues"],
 female:["Isabella Martinez","Maria Oliveira","Ana Costa","Beatriz Souza","Camila Santos","Juliana Silva","Larissa Pereira"]
 },
-
 "United States":{
 male:["James Anderson","Michael Johnson","William Brown","Daniel Wilson","Ethan Miller","Noah Davis","Alexander Taylor"],
 female:["Olivia Smith","Emma Johnson","Sophia Brown","Ava Wilson","Mia Davis","Charlotte Miller","Amelia Taylor"]
 },
-
 "United Kingdom":{
 male:["Oliver Smith","George Williams","Harry Brown","Jack Taylor","Charlie Wilson","Thomas Evans"],
 female:["Amelia Smith","Isla Williams","Olivia Brown","Emily Taylor","Grace Wilson","Sophie Evans"]
 },
-
 "Ghana":{
 male:["Kwame Mensah","Kofi Asare","Yaw Boateng","Kojo Owusu","Kwabena Osei"],
 female:["Ama Mensah","Akosua Asare","Abena Boateng","Adwoa Owusu","Afia Osei"]
 },
-
 "India":{
 male:["Arjun Sharma","Rahul Patel","Aarav Singh","Rohan Gupta","Vikram Kumar","Aditya Verma"],
 female:["Priya Sharma","Ananya Patel","Diya Singh","Aaradhya Gupta","Meera Kumar","Isha Verma"]
 },
-
 "China":{
 male:["Wei Zhang","Jun Li","Hao Wang","Ming Chen","Lei Liu"],
 female:["Mei Zhang","Li Na","Xia Wang","Yue Chen","Yan Liu"]
 },
-
 "Japan":{
 male:["Haruto Sato","Ren Suzuki","Yuto Tanaka","Sota Watanabe","Kaito Ito"],
 female:["Yui Sato","Aoi Suzuki","Hina Tanaka","Sakura Watanabe","Mei Ito"]
 },
-
 "South Africa":{
 male:["Thabo Nkosi","Sipho Dlamini","Liam Botha","Mandla Khumalo","Sibusiso Mokoena"],
 female:["Nomsa Nkosi","Zanele Dlamini","Amara Botha","Thandi Khumalo","Lerato Mokoena"]
 },
-
 "Kenya":{
 male:["Brian Mwangi","Daniel Otieno","Kevin Kiptoo","David Kamau","Samuel Njoroge"],
 female:["Wanjiku Mwangi","Achieng Otieno","Faith Kiptoo","Mary Kamau","Grace Njoroge"]
 },
-
 "Canada":{
 male:["Liam Martin","Noah Thompson","Lucas Wilson","Benjamin Clark","Ethan White"],
 female:["Charlotte Martin","Emma Thompson","Olivia Wilson","Ava Clark","Sophia White"]
 },
-
 "Australia":{
 male:["Jack Wilson","Oliver Brown","William Jones","Thomas Smith","Henry Taylor"],
 female:["Charlotte Wilson","Isla Brown","Mia Jones","Amelia Smith","Ruby Taylor"]
 },
-
 "Germany":{
 male:["Lukas Müller","Leon Schmidt","Felix Weber","Paul Fischer","Jonas Meyer"],
 female:["Mia Müller","Emma Schmidt","Hannah Weber","Lena Fischer","Anna Meyer"]
 },
-
 "France":{
 male:["Louis Martin","Gabriel Bernard","Arthur Dubois","Jules Thomas","Hugo Robert"],
 female:["Emma Martin","Louise Bernard","Jade Dubois","Alice Thomas","Chloe Robert"]
 },
-
 "Mexico":{
 male:["Santiago Garcia","Mateo Hernandez","Sebastian Lopez","Diego Martinez","Daniel Rodriguez"],
 female:["Sofia Garcia","Valentina Hernandez","Camila Lopez","Isabella Martinez","Ximena Rodriguez"]
 },
-
 "Philippines":{
 male:["Juan Santos","Miguel Reyes","Gabriel Cruz","Nathan Garcia","Liam Mendoza"],
 female:["Maria Santos","Andrea Reyes","Sofia Cruz","Angela Garcia","Nicole Mendoza"]
 },
-
 "Egypt":{
 male:["Omar Hassan","Ahmed Mohamed","Youssef Ali","Karim Ibrahim","Amir Mahmoud"],
 female:["Mariam Hassan","Nour Mohamed","Layla Ali","Salma Ibrahim","Farah Mahmoud"]
 },
-
 "Turkey":{
 male:["Emir Yilmaz","Kerem Demir","Arda Kaya","Mert Celik","Can Aydin"],
 female:["Zeynep Yilmaz","Elif Demir","Defne Kaya","Ece Celik","Aylin Aydin"]
 },
-
 "Spain":{
 male:["Hugo Garcia","Mateo Fernandez","Leo Martinez","Daniel Lopez","Pablo Sanchez"],
 female:["Lucia Garcia","Sofia Fernandez","Martina Martinez","Maria Lopez","Valeria Sanchez"]
 },
-
 "Saudi Arabia":{
 male:["Faisal Al Saud","Abdullah Al Harbi","Omar Al Qahtani","Khalid Al Otaibi"],
 female:["Noura Al Saud","Aisha Al Harbi","Layan Al Qahtani","Mariam Al Otaibi"]
 },
-
 "Argentina":{
 male:["Santiago Perez","Mateo Gonzalez","Thiago Romero","Benjamin Alvarez"],
 female:["Valentina Perez","Martina Gonzalez","Sofia Romero","Lucia Alvarez"]
 },
-
 "Jamaica":{
 male:["Jamal Brown","Andre Campbell","Dwayne Williams","Marcus Johnson"],
 female:["Alicia Brown","Shanice Campbell","Danielle Williams","Tiana Johnson"]
 },
-
 "New Zealand":{
 male:["Oliver Thompson","Jack Wilson","Lachlan Taylor","Noah Anderson"],
 female:["Isla Thompson","Charlotte Wilson","Amelia Taylor","Mia Anderson"]
 },
-
 "Sweden":{
 male:["William Andersson","Oscar Johansson","Hugo Karlsson","Liam Nilsson"],
 female:["Alice Andersson","Elsa Johansson","Maja Karlsson","Astrid Nilsson"]
 },
-
 "Russia":{
 male:["Alexander Ivanov","Dmitry Smirnov","Maxim Petrov","Nikolai Sokolov"],
 female:["Anastasia Ivanova","Maria Smirnova","Sofia Petrova","Elena Sokolova"]
 },
-
 "Indonesia":{
 male:["Budi Santoso","Rizky Pratama","Agus Wijaya","Dimas Saputra"],
 female:["Siti Nurhaliza","Dewi Lestari","Putri Amelia","Ayu Maharani"]
 },
-
 "Malaysia":{
 male:["Muhammad Amir","Ahmad Hakim","Daniel Lim","Wei Jian"],
 female:["Nur Aisyah","Siti Aminah","Mei Ling","Alya Sofia"]
 },
-
 "Pakistan":{
 male:["Muhammad Ali","Ahmed Khan","Hassan Malik","Usman Shah"],
 female:["Ayesha Khan","Fatima Malik","Zara Shah","Maryam Ali"]
 },
-
 "Uganda":{
 male:["Moses Kato","Brian Ssemanda","Daniel Okello","David Mugisha"],
 female:["Sarah Namusoke","Grace Akello","Mary Nakato","Esther Mugisha"]
 },
-
 "Rwanda":{
 male:["Eric Niyonzima","Jean Uwimana","Patrick Habimana"],
 female:["Aline Mukamana","Grace Uwase","Diane Ingabire"]
 },
-
 "Ireland":{
 male:["Sean Murphy","Conor Kelly","Patrick Byrne","Liam Walsh"],
 female:["Aoife Murphy","Saoirse Kelly","Niamh Byrne","Grace Walsh"]
 }
-
 };
 
-/* COUNTRY LIST */
-
-const allCountries=[
-"Albania","Algeria","Andorra","Angola","Antigua and Barbuda",
-"Armenia","Austria","Azerbaijan","Bahamas","Bahrain",
-"Bangladesh","Barbados","Belgium","Belize","Benin",
-"Bhutan","Bolivia","Bosnia and Herzegovina","Botswana",
-"Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia",
-"Cabo Verde","Cameroon","Central African Republic","Chad",
-"Chile","Colombia","Comoros","Congo","Costa Rica",
-"Croatia","Cuba","Cyprus","Czech Republic","Denmark",
-"Djibouti","Dominica","Dominican Republic","Ecuador",
-"El Salvador","Estonia","Eswatini","Ethiopia","Fiji",
-"Finland","Gabon","Gambia","Georgia","Greece","Grenada",
-"Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti",
-"Honduras","Hungary","Iceland","Iran","Iraq","Israel",
-"Italy","Ivory Coast","Jordan","Kazakhstan","Kiribati",
-"Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho",
-"Liberia","Libya","Lithuania","Luxembourg","Madagascar",
-"Malawi","Maldives","Mali","Malta","Mauritania",
-"Mauritius","Moldova","Monaco","Mongolia","Montenegro",
-"Morocco","Mozambique","Myanmar","Namibia","Nauru",
-"Nepal","Netherlands","Nicaragua","Niger","North Macedonia",
-"Norway","Oman","Palau","Panama","Papua New Guinea",
-"Paraguay","Peru","Poland","Portugal","Qatar","Romania",
-"Senegal","Serbia","Seychelles","Sierra Leone","Singapore",
-"Slovakia","Slovenia","Somalia","South Sudan","Sri Lanka",
-"Sudan","Suriname","Switzerland","Syria","Taiwan",
-"Tajikistan","Tanzania","Thailand","Togo","Tonga",
-"Trinidad and Tobago","Tunisia","Turkmenistan","Tuvalu",
-"Ukraine","United Arab Emirates","Uruguay","Uzbekistan",
-"Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
-];
-    /* =========================================
-   KULZZY GLOBAL MILLIONS NAME ENGINE
-   Country-specific name combinations
+/* =========================================
+   EXPANDED COUNTRY-SPECIFIC NAME DATABASE
 ========================================= */
 
-const globalNamePools = {
-
+const globalNamePools={
 "Nigeria":{
-male:[
-"Chinedu","Chukwuemeka","Ikenna","Obinna","Kelechi","Somto",
-"Chibueze","Nnamdi","Okechukwu","Uche","Emeka","Ifeanyi",
-"Chukwudi","Tochukwu","Oluwaseun","Oluwatobi","Adebayo",
-"Babajide","Ayodele","Oluwafemi","Temitope","Olamide",
-"Abdullahi","Musa","Sani","Bashir","Ibrahim","Yusuf",
-"Usman","Tijani","Aminu","Chima","Ebuka","Olumide"
-],
-female:[
-"Chiamaka","Chinonso","Adaeze","Nneka","Ifeoma","Ngozi",
-"Chidinma","Amarachi","Oluchi","Ugochi","Somkele",
-"Oluwaseun","Temilade","Ayomide","Adesewa","Yetunde",
-"Folake","Abisola","Zainab","Amina","Hadiza","Maryam",
-"Fatima","Hauwa","Rukayat","Nkiruka","Onyinye","Chisom"
-],
-middle:[
-"Chukwu","Ifeanyi","Oluwa","Ngozi","Amaka","Chima",
-"Abiodun","Ade","Olu","Bello","Musa","Ifeoma"
-],
-surname:[
-"Okafor","Nwosu","Eze","Obi","Okoro","Umeh","Onyeka",
-"Adeyemi","Adebayo","Oladipo","Balogun","Okonkwo",
-"Abdullahi","Mohammed","Ibrahim","Yusuf","Bello",
-"Chukwu","Nwachukwu","Ekwueme","Ogunleye","Ojo"
-]
+male:["Chinedu","Chukwuemeka","Ikenna","Obinna","Kelechi","Somto","Chibueze","Nnamdi","Okechukwu","Uche","Emeka","Ifeanyi","Chukwudi","Tochukwu","Oluwaseun","Oluwatobi","Adebayo","Babajide","Ayodele","Oluwafemi","Temitope","Olamide","Abdullahi","Musa","Sani","Bashir","Ibrahim","Yusuf","Usman","Tijani","Aminu","Chima","Ebuka","Olumide"],
+female:["Chiamaka","Chinonso","Adaeze","Nneka","Ifeoma","Ngozi","Chidinma","Amarachi","Oluchi","Ugochi","Somkele","Oluwaseun","Temilade","Ayomide","Adesewa","Yetunde","Folake","Abisola","Zainab","Amina","Hadiza","Maryam","Fatima","Hauwa","Rukayat","Nkiruka","Onyinye","Chisom"],
+middle:["Chukwu","Ifeanyi","Oluwa","Ngozi","Amaka","Chima","Abiodun","Ade","Olu","Bello","Musa","Ifeoma"],
+surname:["Okafor","Nwosu","Eze","Obi","Okoro","Umeh","Onyeka","Adeyemi","Adebayo","Oladipo","Balogun","Okonkwo","Abdullahi","Mohammed","Ibrahim","Yusuf","Bello","Chukwu","Nwachukwu","Ekwueme","Ogunleye","Ojo"]
 },
-
 "Ghana":{
-male:[
-"Kwame","Kofi","Yaw","Kojo","Kwabena","Kwaku","Kwesi",
-"Kwadwo","Fiifi","Nana","Kweku","Ato","Ekow","Nii"
-],
-female:[
-"Ama","Akosua","Abena","Adwoa","Afia","Yaa","Esi",
-"Akua","Efua","Mansa","Nana","Araba","Dede","Adjoa"
-],
+male:["Kwame","Kofi","Yaw","Kojo","Kwabena","Kwaku","Kwesi","Kwadwo","Fiifi","Nana","Kweku","Ato","Ekow","Nii"],
+female:["Ama","Akosua","Abena","Adwoa","Afia","Yaa","Esi","Akua","Efua","Mansa","Nana","Araba","Dede","Adjoa"],
 middle:["Nana","Kweku","Mensah","Yaw","Kwame"],
-surname:[
-"Mensah","Asante","Boateng","Owusu","Osei","Agyeman",
-"Appiah","Amponsah","Acheampong","Darko","Addo",
-"Quaye","Bonsu","Antwi","Frimpong"
-]
+surname:["Mensah","Asante","Boateng","Owusu","Osei","Agyeman","Appiah","Amponsah","Acheampong","Darko","Addo","Quaye","Bonsu","Antwi","Frimpong"]
 },
-
 "Kenya":{
-male:[
-"Kamau","Mwangi","Kipchoge","Kiptoo","Baraka","Juma",
-"Otieno","Omondi","Odhiambo","Maina","Njoroge","Wanjala"
-],
-female:[
-"Wanjiku","Akinyi","Achieng","Njeri","Nyambura","Mumbi",
-"Atieno","Adhiambo","Chebet","Jepkosgei","Nafula","Zawadi"
-],
+male:["Kamau","Mwangi","Kipchoge","Kiptoo","Baraka","Juma","Otieno","Omondi","Odhiambo","Maina","Njoroge","Wanjala"],
+female:["Wanjiku","Akinyi","Achieng","Njeri","Nyambura","Mumbi","Atieno","Adhiambo","Chebet","Jepkosgei","Nafula","Zawadi"],
 middle:["Baraka","Amani","Jabari","Imani","Kiptoo"],
-surname:[
-"Kamau","Mwangi","Otieno","Omondi","Njoroge","Kiptoo",
-"Kimani","Wanjala","Kariuki","Mutua","Kipchoge"
-]
+surname:["Kamau","Mwangi","Otieno","Omondi","Njoroge","Kiptoo","Kimani","Wanjala","Kariuki","Mutua","Kipchoge"]
 },
-
 "South Africa":{
-male:[
-"Thabo","Sipho","Sibusiso","Mandla","Bongani","Lwazi",
-"Nkosi","Themba","Mpho","Kagiso","Lethabo","Bhekizizwe"
-],
-female:[
-"Nomsa","Zanele","Thandiwe","Lerato","Naledi","Nokuthula",
-"Precious","Amahle","Ayanda","Nandi","Busisiwe","Palesa"
-],
+male:["Thabo","Sipho","Sibusiso","Mandla","Bongani","Lwazi","Nkosi","Themba","Mpho","Kagiso","Lethabo","Bhekizizwe"],
+female:["Nomsa","Zanele","Thandiwe","Lerato","Naledi","Nokuthula","Precious","Amahle","Ayanda","Nandi","Busisiwe","Palesa"],
 middle:["Mandla","Lwazi","Siyabonga","Thandeka","Mpho"],
-surname:[
-"Nkosi","Dlamini","Khumalo","Mokoena","Ndlovu",
-"Mthembu","Zulu","Mahlangu","Molefe","Van der Merwe"
-]
+surname:["Nkosi","Dlamini","Khumalo","Mokoena","Ndlovu","Mthembu","Zulu","Mahlangu","Molefe","Van der Merwe"]
 },
-
 "Brazil":{
-male:[
-"João","Miguel","Arthur","Heitor","Davi","Bernardo",
-"Gabriel","Rafael","Enzo","Pedro","Lorenzo","Matheus",
-"Caio","Thiago","Guilherme","Vinicius","Felipe"
-],
-female:[
-"Helena","Alice","Laura","Valentina","Cecília","Maitê",
-"Isabella","Manuela","Júlia","Heloísa","Luiza",
-"Beatriz","Mariana","Larissa","Camila","Gabriela"
-],
+male:["João","Miguel","Arthur","Heitor","Davi","Bernardo","Gabriel","Rafael","Enzo","Pedro","Lorenzo","Matheus","Caio","Thiago","Guilherme","Vinicius","Felipe"],
+female:["Helena","Alice","Laura","Valentina","Cecília","Maitê","Isabella","Manuela","Júlia","Heloísa","Luiza","Beatriz","Mariana","Larissa","Camila","Gabriela"],
 middle:["José","Luiz","Miguel","Gabriel","Maria","Eduarda"],
-surname:[
-"Silva","Santos","Oliveira","Souza","Pereira","Costa",
-"Rodrigues","Almeida","Nascimento","Carvalho","Lima",
-"Ferreira","Gomes","Martins","Ribeiro"
-]
+surname:["Silva","Santos","Oliveira","Souza","Pereira","Costa","Rodrigues","Almeida","Nascimento","Carvalho","Lima","Ferreira","Gomes","Martins","Ribeiro"]
 },
-
 "India":{
-male:[
-"Aarav","Vihaan","Aditya","Arjun","Ishaan","Reyansh",
-"Krishna","Rohan","Kabir","Vivaan","Ayaan","Dev",
-"Shaurya","Atharv","Advait","Rudra","Anirudh"
-],
-female:[
-"Aadhya","Ananya","Diya","Ishita","Saanvi","Myra",
-"Pari","Aarohi","Kavya","Meera","Avni","Ira",
-"Kiara","Navya","Prisha","Tanvi","Anika"
-],
+male:["Aarav","Vihaan","Aditya","Arjun","Ishaan","Reyansh","Krishna","Rohan","Kabir","Vivaan","Ayaan","Dev","Shaurya","Atharv","Advait","Rudra","Anirudh"],
+female:["Aadhya","Ananya","Diya","Ishita","Saanvi","Myra","Pari","Aarohi","Kavya","Meera","Avni","Ira","Kiara","Navya","Prisha","Tanvi","Anika"],
 middle:["Kumar","Dev","Raj","Kiran","Anand","Prakash"],
-surname:[
-"Sharma","Patel","Singh","Gupta","Verma","Mehta",
-"Reddy","Iyer","Nair","Rao","Malhotra","Kapoor",
-"Choudhary","Das","Jain"
-]
+surname:["Sharma","Patel","Singh","Gupta","Verma","Mehta","Reddy","Iyer","Nair","Rao","Malhotra","Kapoor","Choudhary","Das","Jain"]
 },
-
 "China":{
-male:[
-"Wei","Jun","Hao","Ming","Jian","Lei","Yichen",
-"Haoran","Zihan","Yuxuan","Tianyu","Chen","Guang",
-"Xiaolong","Zhihao","Bo","Yong"
-],
-female:[
-"Mei","Yue","Xia","Jing","Lihua","Xinyi","Yutong",
-"Zihan","Ying","Lan","Fang","Ruoxi","Wen","Qian",
-"Xiaoyu","Yiran","Meng"
-],
+male:["Wei","Jun","Hao","Ming","Jian","Lei","Yichen","Haoran","Zihan","Yuxuan","Tianyu","Chen","Guang","Xiaolong","Zhihao","Bo","Yong"],
+female:["Mei","Yue","Xia","Jing","Lihua","Xinyi","Yutong","Zihan","Ying","Lan","Fang","Ruoxi","Wen","Qian","Xiaoyu","Yiran","Meng"],
 middle:["Ming","Jun","Wei","Hao","Jian","Xin"],
-surname:[
-"Wang","Li","Zhang","Liu","Chen","Yang","Huang",
-"Zhao","Wu","Zhou","Xu","Sun","Ma","Zhu","Lin"
-]
+surname:["Wang","Li","Zhang","Liu","Chen","Yang","Huang","Zhao","Wu","Zhou","Xu","Sun","Ma","Zhu","Lin"]
 },
-
 "Japan":{
-male:[
-"Haruto","Yuto","Sota","Kaito","Ren","Riku","Itsuki",
-"Minato","Aoi","Yuma","Takumi","Daiki","Hiroto",
-"Hayato","Kenta","Shota","Ryota"
-],
-female:[
-"Himari","Hina","Yui","Sakura","Aoi","Rin","Akari",
-"Mei","Yuna","Mio","Koharu","Saki","Nanami",
-"Haruka","Ayaka","Emi","Misaki"
-],
+male:["Haruto","Yuto","Sota","Kaito","Ren","Riku","Itsuki","Minato","Aoi","Yuma","Takumi","Daiki","Hiroto","Hayato","Kenta","Shota","Ryota"],
+female:["Himari","Hina","Yui","Sakura","Aoi","Rin","Akari","Mei","Yuna","Mio","Koharu","Saki","Nanami","Haruka","Ayaka","Emi","Misaki"],
 middle:["Haruki","Akira","Ren","Hiro","Yuki","Sora"],
-surname:[
-"Sato","Suzuki","Takahashi","Tanaka","Watanabe",
-"Ito","Yamamoto","Nakamura","Kobayashi","Kato",
-"Yoshida","Yamada","Sasaki","Yamaguchi"
-]
+surname:["Sato","Suzuki","Takahashi","Tanaka","Watanabe","Ito","Yamamoto","Nakamura","Kobayashi","Kato","Yoshida","Yamada","Sasaki","Yamaguchi"]
 },
-
 "France":{
-male:[
-"Gabriel","Raphaël","Louis","Arthur","Jules","Adam",
-"Lucas","Hugo","Léo","Maël","Noah","Ethan",
-"Mathis","Nathan","Théo","Antoine"
-],
-female:[
-"Jade","Louise","Ambre","Alba","Emma","Rose",
-"Alice","Anna","Mia","Lina","Chloé","Inès",
-"Manon","Camille","Élise","Juliette"
-],
+male:["Gabriel","Raphaël","Louis","Arthur","Jules","Adam","Lucas","Hugo","Léo","Maël","Noah","Ethan","Mathis","Nathan","Théo","Antoine"],
+female:["Jade","Louise","Ambre","Alba","Emma","Rose","Alice","Anna","Mia","Lina","Chloé","Inès","Manon","Camille","Élise","Juliette"],
 middle:["Jean","Pierre","Louis","Marie","Anne","Paul"],
-surname:[
-"Martin","Bernard","Thomas","Petit","Robert","Richard",
-"Durand","Dubois","Moreau","Laurent","Simon","Michel"
-]
+surname:["Martin","Bernard","Thomas","Petit","Robert","Richard","Durand","Dubois","Moreau","Laurent","Simon","Michel"]
 },
-
 "Germany":{
-male:[
-"Leon","Lukas","Felix","Paul","Jonas","Finn","Ben",
-"Elias","Noah","Emil","Anton","Theo","Henry",
-"Maximilian","Moritz","Oskar"
-],
-female:[
-"Emilia","Mia","Hannah","Emma","Lina","Mila",
-"Clara","Ella","Leni","Ida","Lea","Anna",
-"Marie","Sophia","Greta","Amelie"
-],
+male:["Leon","Lukas","Felix","Paul","Jonas","Finn","Ben","Elias","Noah","Emil","Anton","Theo","Henry","Maximilian","Moritz","Oskar"],
+female:["Emilia","Mia","Hannah","Emma","Lina","Mila","Clara","Ella","Leni","Ida","Lea","Anna","Marie","Sophia","Greta","Amelie"],
 middle:["Johann","Karl","Max","Maria","Anna","Paul"],
-surname:[
-"Müller","Schmidt","Schneider","Fischer","Weber",
-"Meyer","Wagner","Becker","Schulz","Hoffmann",
-"Koch","Richter","Klein","Wolf"
-]
+surname:["Müller","Schmidt","Schneider","Fischer","Weber","Meyer","Wagner","Becker","Schulz","Hoffmann","Koch","Richter","Klein","Wolf"]
 },
-
 "Spain":{
-male:[
-"Hugo","Mateo","Martín","Lucas","Leo","Daniel","Pablo",
-"Álvaro","Diego","Alejandro","Adrián","Manuel",
-"Thiago","Nicolás","Sergio","Javier"
-],
-female:[
-"Lucía","Sofía","Martina","María","Valeria","Paula",
-"Julia","Emma","Carla","Alba","Vega","Claudia",
-"Alma","Carmen","Elena","Irene"
-],
+male:["Hugo","Mateo","Martín","Lucas","Leo","Daniel","Pablo","Álvaro","Diego","Alejandro","Adrián","Manuel","Thiago","Nicolás","Sergio","Javier"],
+female:["Lucía","Sofía","Martina","María","Valeria","Paula","Julia","Emma","Carla","Alba","Vega","Claudia","Alma","Carmen","Elena","Irene"],
 middle:["José","Luis","Antonio","María","Isabel","Ángel"],
-surname:[
-"García","Rodríguez","González","Fernández","López",
-"Martínez","Sánchez","Pérez","Gómez","Díaz",
-"Moreno","Muñoz","Romero","Alonso"
-]
+surname:["García","Rodríguez","González","Fernández","López","Martínez","Sánchez","Pérez","Gómez","Díaz","Moreno","Muñoz","Romero","Alonso"]
 },
-
 "Mexico":{
-male:[
-"Santiago","Mateo","Sebastián","Leonardo","Matías",
-"Emiliano","Diego","Daniel","Alejandro","Gael",
-"Samuel","Andrés","Joaquín","Rodrigo","Fernando"
-],
-female:[
-"Sofía","Valentina","Regina","Camila","María",
-"Ximena","Renata","Isabella","Victoria","Natalia",
-"Lucía","Daniela","Romina","Valeria","Fernanda"
-],
+male:["Santiago","Mateo","Sebastián","Leonardo","Matías","Emiliano","Diego","Daniel","Alejandro","Gael","Samuel","Andrés","Joaquín","Rodrigo","Fernando"],
+female:["Sofía","Valentina","Regina","Camila","María","Ximena","Renata","Isabella","Victoria","Natalia","Lucía","Daniela","Romina","Valeria","Fernanda"],
 middle:["José","Luis","Miguel","Ángel","María","Guadalupe"],
-surname:[
-"García","Hernández","Martínez","López","González",
-"Pérez","Rodríguez","Sánchez","Ramírez","Torres",
-"Flores","Rivera","Gómez","Díaz"
-]
+surname:["García","Hernández","Martínez","López","González","Pérez","Rodríguez","Sánchez","Ramírez","Torres","Flores","Rivera","Gómez","Díaz"]
 },
-
 "Egypt":{
-male:[
-"Omar","Ahmed","Youssef","Karim","Amir","Mostafa",
-"Mahmoud","Hassan","Hamza","Tarek","Amr","Khaled",
-"Ziad","Adel","Mazen"
-],
-female:[
-"Mariam","Nour","Layla","Salma","Farah","Malak",
-"Habiba","Jana","Yasmin","Hana","Aya","Nadine",
-"Rania","Dina","Mayar"
-],
+male:["Omar","Ahmed","Youssef","Karim","Amir","Mostafa","Mahmoud","Hassan","Hamza","Tarek","Amr","Khaled","Ziad","Adel","Mazen"],
+female:["Mariam","Nour","Layla","Salma","Farah","Malak","Habiba","Jana","Yasmin","Hana","Aya","Nadine","Rania","Dina","Mayar"],
 middle:["Mohamed","Ahmed","Ali","Hassan","Abdelrahman"],
-surname:[
-"Hassan","Mohamed","Ali","Ibrahim","Mahmoud",
-"Mostafa","Abdelaziz","Farouk","Khalil","Fathy"
-]
+surname:["Hassan","Mohamed","Ali","Ibrahim","Mahmoud","Mostafa","Abdelaziz","Farouk","Khalil","Fathy"]
 },
-
 "Turkey":{
-male:[
-"Emir","Kerem","Arda","Mert","Can","Eymen",
-"Yusuf","Ömer","Ali","Atlas","Kaan","Deniz",
-"Burak","Mehmet","Ahmet"
-],
-female:[
-"Zeynep","Elif","Defne","Ece","Aylin","Asya",
-"Azra","Nehir","Mira","Duru","Esra","Selin",
-"İrem","Buse","Ceren"
-],
+male:["Emir","Kerem","Arda","Mert","Can","Eymen","Yusuf","Ömer","Ali","Atlas","Kaan","Deniz","Burak","Mehmet","Ahmet"],
+female:["Zeynep","Elif","Defne","Ece","Aylin","Asya","Azra","Nehir","Mira","Duru","Esra","Selin","İrem","Buse","Ceren"],
 middle:["Mehmet","Ali","Can","Nur","Deniz","Eren"],
-surname:[
-"Yılmaz","Demir","Kaya","Çelik","Şahin","Yıldız",
-"Yıldırım","Öztürk","Aydın","Arslan","Doğan","Kılıç"
-]
+surname:["Yılmaz","Demir","Kaya","Çelik","Şahin","Yıldız","Yıldırım","Öztürk","Aydın","Arslan","Doğan","Kılıç"]
 },
-
 "Russia":{
-male:[
-"Alexander","Dmitri","Maxim","Nikolai","Ivan","Mikhail",
-"Artem","Sergei","Alexei","Andrei","Vladimir","Kirill",
-"Roman","Pavel","Yuri"
-],
-female:[
-"Anastasia","Maria","Sofia","Elena","Anna","Daria",
-"Alina","Ekaterina","Polina","Victoria","Irina",
-"Olga","Natalia","Valeria","Ksenia"
-],
+male:["Alexander","Dmitri","Maxim","Nikolai","Ivan","Mikhail","Artem","Sergei","Alexei","Andrei","Vladimir","Kirill","Roman","Pavel","Yuri"],
+female:["Anastasia","Maria","Sofia","Elena","Anna","Daria","Alina","Ekaterina","Polina","Victoria","Irina","Olga","Natalia","Valeria","Ksenia"],
 middle:["Ivanovich","Alexandrovich","Sergeevich","Ivanovna","Petrovna"],
-surname:[
-"Ivanov","Smirnov","Petrov","Sokolov","Popov",
-"Lebedev","Kozlov","Novikov","Morozov","Volkov",
-"Fedorov","Mikhailov"
-]
+surname:["Ivanov","Smirnov","Petrov","Sokolov","Popov","Lebedev","Kozlov","Novikov","Morozov","Volkov","Fedorov","Mikhailov"]
 },
-
 "Saudi Arabia":{
-male:[
-"Faisal","Abdullah","Omar","Khalid","Fahad","Saud",
-"Turki","Nawaf","Salman","Rayan","Abdulaziz","Majed",
-"Bandar","Yazeed"
-],
-female:[
-"Noura","Aisha","Layan","Mariam","Hala","Reem",
-"Nouf","Ghada","Dana","Lama","Sarah","Razan",
-"Joud","Shahad"
-],
+male:["Faisal","Abdullah","Omar","Khalid","Fahad","Saud","Turki","Nawaf","Salman","Rayan","Abdulaziz","Majed","Bandar","Yazeed"],
+female:["Noura","Aisha","Layan","Mariam","Hala","Reem","Nouf","Ghada","Dana","Lama","Sarah","Razan","Joud","Shahad"],
 middle:["Abdulrahman","Mohammed","Abdullah","Ali","Ahmed"],
-surname:[
-"Al-Qahtani","Al-Otaibi","Al-Harbi","Al-Ghamdi",
-"Al-Dosari","Al-Shammari","Al-Mutairi","Al-Shehri",
-"Al-Zahrani","Al-Anazi"
-]
+surname:["Al-Qahtani","Al-Otaibi","Al-Harbi","Al-Ghamdi","Al-Dosari","Al-Shammari","Al-Mutairi","Al-Shehri","Al-Zahrani","Al-Anazi"]
 },
-
 "Philippines":{
-male:[
-"Juan","Miguel","Gabriel","Nathan","Liam","Andres",
-"Jose","Rafael","Enrique","Marco","Paolo","Joaquin",
-"Carlo","Angelo","Mateo"
-],
-female:[
-"Maria","Andrea","Sofia","Angela","Nicole","Isabella",
-"Gabriela","Angelica","Bianca","Beatriz","Camila",
-"Danica","Jasmine","Mikaela"
-],
+male:["Juan","Miguel","Gabriel","Nathan","Liam","Andres","Jose","Rafael","Enrique","Marco","Paolo","Joaquin","Carlo","Angelo","Mateo"],
+female:["Maria","Andrea","Sofia","Angela","Nicole","Isabella","Gabriela","Angelica","Bianca","Beatriz","Camila","Danica","Jasmine","Mikaela"],
 middle:["Jose","Maria","Antonio","Miguel","Rosa","Isabel"],
-surname:[
-"Santos","Reyes","Cruz","Garcia","Mendoza","Bautista",
-"Ramos","Castillo","Flores","Rivera","Gonzales","Aquino"
-]
+surname:["Santos","Reyes","Cruz","Garcia","Mendoza","Bautista","Ramos","Castillo","Flores","Rivera","Gonzales","Aquino"]
 },
-
 "Indonesia":{
-male:[
-"Adi","Budi","Rizky","Dimas","Agus","Dwi","Eko",
-"Fajar","Bagus","Bayu","Arif","Rizal","Putra",
-"Yoga","Andika"
-],
-female:[
-"Siti","Dewi","Putri","Ayu","Indah","Nurul","Rani",
-"Fitri","Kartika","Wulan","Ratna","Citra","Nadia",
-"Anisa","Melati"
-],
+male:["Adi","Budi","Rizky","Dimas","Agus","Dwi","Eko","Fajar","Bagus","Bayu","Arif","Rizal","Putra","Yoga","Andika"],
+female:["Siti","Dewi","Putri","Ayu","Indah","Nurul","Rani","Fitri","Kartika","Wulan","Ratna","Citra","Nadia","Anisa","Melati"],
 middle:["Adi","Dwi","Putra","Nur","Ayu","Indah"],
-surname:[
-"Santoso","Wijaya","Saputra","Pratama","Hidayat",
-"Setiawan","Kusuma","Permana","Susanto","Nugroho"
-]
+surname:["Santoso","Wijaya","Saputra","Pratama","Hidayat","Setiawan","Kusuma","Permana","Susanto","Nugroho"]
 },
-
 "Pakistan":{
-male:[
-"Muhammad","Ahmed","Hassan","Usman","Hamza","Bilal",
-"Zain","Saad","Abdullah","Ali","Ibrahim","Ayaan",
-"Farhan","Danish","Talha"
-],
-female:[
-"Ayesha","Fatima","Zara","Maryam","Hania","Alina",
-"Zainab","Mahnoor","Iqra","Amna","Sana","Laiba",
-"Anaya","Eman","Maham"
-],
+male:["Muhammad","Ahmed","Hassan","Usman","Hamza","Bilal","Zain","Saad","Abdullah","Ali","Ibrahim","Ayaan","Farhan","Danish","Talha"],
+female:["Ayesha","Fatima","Zara","Maryam","Hania","Alina","Zainab","Mahnoor","Iqra","Amna","Sana","Laiba","Anaya","Eman","Maham"],
 middle:["Ali","Ahmed","Abdul","Hussain","Fatima","Noor"],
-surname:[
-"Khan","Malik","Sheikh","Butt","Qureshi","Ahmed",
-"Raza","Chaudhry","Siddiqui","Abbasi","Mirza"
-]
+surname:["Khan","Malik","Sheikh","Butt","Qureshi","Ahmed","Raza","Chaudhry","Siddiqui","Abbasi","Mirza"]
 },
-
 "United Kingdom":{
-male:[
-"Oliver","George","Harry","Jack","Charlie","Thomas",
-"Arthur","Noah","Oscar","Henry","Theodore","Archie",
-"Freddie","Alfie","Edward"
-],
-female:[
-"Amelia","Isla","Olivia","Emily","Grace","Sophie",
-"Charlotte","Lily","Freya","Evie","Florence",
-"Matilda","Poppy","Elsie","Alice"
-],
+male:["Oliver","George","Harry","Jack","Charlie","Thomas","Arthur","Noah","Oscar","Henry","Theodore","Archie","Freddie","Alfie","Edward"],
+female:["Amelia","Isla","Olivia","Emily","Grace","Sophie","Charlotte","Lily","Freya","Evie","Florence","Matilda","Poppy","Elsie","Alice"],
 middle:["James","William","Thomas","Elizabeth","Rose","Anne"],
-surname:[
-"Smith","Jones","Taylor","Brown","Williams","Wilson",
-"Johnson","Davies","Patel","Robinson","Wright","Thompson"
-]
+surname:["Smith","Jones","Taylor","Brown","Williams","Wilson","Johnson","Davies","Patel","Robinson","Wright","Thompson"]
 },
-
 "United States":{
-male:[
-"James","Michael","William","Daniel","Ethan","Noah",
-"Alexander","Elijah","Mason","Logan","Benjamin","Lucas",
-"Jackson","Carter","Wyatt","Caleb"
-],
-female:[
-"Olivia","Emma","Sophia","Ava","Mia","Charlotte",
-"Amelia","Harper","Evelyn","Abigail","Ella","Scarlett",
-"Madison","Chloe","Luna","Riley"
-],
+male:["James","Michael","William","Daniel","Ethan","Noah","Alexander","Elijah","Mason","Logan","Benjamin","Lucas","Jackson","Carter","Wyatt","Caleb"],
+female:["Olivia","Emma","Sophia","Ava","Mia","Charlotte","Amelia","Harper","Evelyn","Abigail","Ella","Scarlett","Madison","Chloe","Luna","Riley"],
 middle:["James","Lee","Michael","Grace","Marie","Elizabeth"],
-surname:[
-"Johnson","Smith","Brown","Wilson","Miller","Davis",
-"Taylor","Anderson","Thomas","Jackson","White","Harris"
-]
+surname:["Johnson","Smith","Brown","Wilson","Miller","Davis","Taylor","Anderson","Thomas","Jackson","White","Harris"]
 },
-
 "Canada":{
-male:[
-"Liam","Noah","Lucas","Benjamin","Ethan","Oliver",
-"William","Logan","Jacob","Nathan","Gabriel","Samuel"
-],
-female:[
-"Charlotte","Emma","Olivia","Ava","Sophia","Amelia",
-"Chloe","Mila","Ella","Lily","Alice","Leah"
-],
+male:["Liam","Noah","Lucas","Benjamin","Ethan","Oliver","William","Logan","Jacob","Nathan","Gabriel","Samuel"],
+female:["Charlotte","Emma","Olivia","Ava","Sophia","Amelia","Chloe","Mila","Ella","Lily","Alice","Leah"],
 middle:["James","Alexander","Michael","Marie","Anne","Rose"],
-surname:[
-"Martin","Thompson","Wilson","Clark","White","Brown",
-"Campbell","Anderson","MacDonald","Roy","Gagnon"
-]
+surname:["Martin","Thompson","Wilson","Clark","White","Brown","Campbell","Anderson","MacDonald","Roy","Gagnon"]
 },
-
 "Australia":{
-male:[
-"Jack","Oliver","William","Thomas","Henry","Charlie",
-"Leo","Hudson","Lachlan","Mason","Lucas","Oscar"
-],
-female:[
-"Charlotte","Isla","Mia","Amelia","Ruby","Matilda",
-"Harper","Grace","Willow","Evie","Sophie","Ella"
-],
+male:["Jack","Oliver","William","Thomas","Henry","Charlie","Leo","Hudson","Lachlan","Mason","Lucas","Oscar"],
+female:["Charlotte","Isla","Mia","Amelia","Ruby","Matilda","Harper","Grace","Willow","Evie","Sophie","Ella"],
 middle:["James","William","John","Rose","Jane","Elizabeth"],
-surname:[
-"Wilson","Brown","Jones","Smith","Taylor","Williams",
-"White","Martin","Anderson","Thompson","Walker"
-]
+surname:["Wilson","Brown","Jones","Smith","Taylor","Williams","White","Martin","Anderson","Thompson","Walker"]
 },
-
 "Ireland":{
-male:[
-"Sean","Conor","Patrick","Liam","Cian","Oisín",
-"Finn","Tadhg","Ronan","Fionn","Eoin","Darragh"
-],
-female:[
-"Aoife","Saoirse","Niamh","Gráinne","Ciara","Clodagh",
-"Orla","Róisín","Éabha","Aisling","Caoimhe","Maeve"
-],
+male:["Sean","Conor","Patrick","Liam","Cian","Oisín","Finn","Tadhg","Ronan","Fionn","Eoin","Darragh"],
+female:["Aoife","Saoirse","Niamh","Gráinne","Ciara","Clodagh","Orla","Róisín","Éabha","Aisling","Caoimhe","Maeve"],
 middle:["James","Patrick","Michael","Mary","Anne","Rose"],
-surname:[
-"Murphy","Kelly","Byrne","Walsh","Ryan","O'Brien",
-"O'Sullivan","Doyle","McCarthy","Gallagher","Doherty"
-]
+surname:["Murphy","Kelly","Byrne","Walsh","Ryan","O'Brien","O'Sullivan","Doyle","McCarthy","Gallagher","Doherty"]
 }
-
 };
 
-/* CELEBRATION TYPES */
+/* =========================================
+   CELEBRATION TYPES
+========================================= */
 
 const birthdayCategories={
-
 "🎂 Birthday Celebration":[
-"1st Birthday","5th Birthday","10th Birthday",
-"13th Birthday","16th Birthday","18th Birthday",
-"21st Birthday","25th Birthday","30th Birthday",
-"35th Birthday","40th Birthday","45th Birthday",
-"50th Birthday","55th Birthday","60th Birthday",
-"65th Birthday","70th Birthday","75th Birthday",
-"80th Birthday","85th Birthday","90th Birthday",
-"95th Birthday","100th Birthday","Birthday Celebration"
+"1st Birthday","5th Birthday","10th Birthday","13th Birthday",
+"16th Birthday","18th Birthday","21st Birthday","25th Birthday",
+"30th Birthday","35th Birthday","40th Birthday","45th Birthday",
+"50th Birthday","55th Birthday","60th Birthday","65th Birthday",
+"70th Birthday","75th Birthday","80th Birthday","85th Birthday",
+"90th Birthday","95th Birthday","100th Birthday","Birthday Celebration"
 ],
-
 "🎂 Milestone Birthday":[
-"Coming of Age Birthday",
-"Silver Jubilee Birthday",
-"Ruby Jubilee Birthday",
-"Golden Jubilee Birthday",
-"Diamond Jubilee Birthday",
-"Platinum Jubilee Birthday"
+"Coming of Age Birthday","Silver Jubilee Birthday","Ruby Jubilee Birthday",
+"Golden Jubilee Birthday","Diamond Jubilee Birthday","Platinum Jubilee Birthday"
 ]
-
 };
 
 const otherCategories={
-
-"💼 Career Celebration":[
-"New Job Appointment","Career Milestone","Work Anniversary",
-"Retirement Celebration","Career Advancement",
-"Successful Career Transition"
-],
-
-"🎓 Academic Achievement":[
-"Graduation","University Admission","Scholarship Award",
-"Academic Excellence","PhD Achievement","Examination Success"
-],
-
-"💍 Marriage Celebration":[
-"Wedding Celebration","Engagement Celebration",
-"Wedding Anniversary","Silver Wedding Anniversary",
-"Golden Wedding Anniversary","Renewal of Vows"
-],
-
-"👶 New Baby Celebration":[
-"Birth of a Baby","Baby Naming Ceremony",
-"Newborn Celebration","Baby's First Birthday","Baby Milestone"
-],
-
-"🏆 Recognition Celebration":[
-"Award Recognition","Honorary Award","Community Recognition",
-"Special Recognition","Lifetime Achievement Award"
-],
-
-"🏢 Business Success Celebration":[
-"Business Launch","Business Anniversary","Business Expansion",
-"Business Milestone","Successful Business Deal","New Business Branch"
-],
-
-"🏡 Property Celebration":[
-"New House","New Apartment","Land Acquisition",
-"Property Investment","Housewarming"
-],
-
-"💰 Financial Breakthrough Celebration":[
-"Financial Breakthrough","Major Financial Achievement",
-"Investment Success","Debt-Free Achievement","Financial Independence"
-],
-
-"🌟 Personal Achievement Celebration":[
-"Personal Milestone","Long-Term Goal Achieved",
-"Dream Come True","Personal Growth Achievement",
-"Major Life Achievement"
-],
-
-"🎵 Creative Achievement Celebration":[
-"Book Publication","Music Release","Film Release",
-"Artistic Achievement","Creative Project Launch"
-],
-
-"❤️ Family Celebration":[
-"Family Reunion","Family Milestone","Parents' Anniversary",
-"Family Achievement","Special Family Gathering"
-],
-
-"🌍 Leadership Celebration":[
-"Appointment to Leadership","Election Victory",
-"Leadership Award","Appointment to Office","Leadership Milestone"
-],
-
-"🌐 International Achievement Celebration":[
-"International Award","International Recognition",
-"Global Achievement","International Appointment","Overseas Milestone"
-],
-
-"📚 Professional Qualification Celebration":[
-"Professional Certification","New Professional Licence",
-"Professional Membership","Qualification Achievement",
-"Specialist Qualification"
-],
-
-"🥇 Sports Victory Celebration":[
-"Tournament Victory","Championship Win","Personal Sports Record",
-"Team Achievement","Sports Award"
-],
-
-"🎯 Personal Victory Celebration":[
-"Overcoming a Challenge","Major Personal Victory",
-"Completing a Difficult Journey","Achieving a Long-Term Goal"
-],
-
-"🚀 New Beginning Celebration":[
-"Moving to a New City","Starting a New Journey",
-"New Home","New Opportunity","New Chapter in Life"
-],
-
-"💡 Entrepreneurship Celebration":[
-"Startup Launch","Entrepreneurial Milestone",
-"First Major Customer","Business Breakthrough","Successful Startup"
-],
-
-"🏗️ Project Achievement Celebration":[
-"Project Completion","Successful Project Launch",
-"Major Project Milestone","Project Recognition"
-],
-
-"🤝 Reunion Celebration":[
-"School Reunion","University Reunion","Friends Reunion",
-"Family Reunion","Class Reunion"
-],
-
-"📈 Promotion Celebration":[
-"Workplace Promotion","Leadership Promotion",
-"New Position","Professional Advancement"
-],
-
-"😊 Everyday Happiness Celebration":[
-"Special Happy Moment","Personal Good News",
-"Wonderful Life Experience","Unexpected Happiness","Special Appreciation"
-],
-
-"🌿 Health & Wellness Celebration":[
-"Wellness Milestone","Fitness Achievement",
-"Recovery Milestone","Healthy Lifestyle Achievement"
-],
-
-"✈️ Travel & Adventure Celebration":[
-"First International Trip","Dream Holiday",
-"Travel Milestone","Adventure Achievement","Successful Journey"
-]
-
+"💼 Career Celebration":["New Job Appointment","Career Milestone","Work Anniversary","Retirement Celebration","Career Advancement","Successful Career Transition"],
+"🎓 Academic Achievement":["Graduation","University Admission","Scholarship Award","Academic Excellence","PhD Achievement","Examination Success"],
+"💍 Marriage Celebration":["Wedding Celebration","Engagement Celebration","Wedding Anniversary","Silver Wedding Anniversary","Golden Wedding Anniversary","Renewal of Vows"],
+"👶 New Baby Celebration":["Birth of a Baby","Baby Naming Ceremony","Newborn Celebration","Baby's First Birthday","Baby Milestone"],
+"🏆 Recognition Celebration":["Award Recognition","Honorary Award","Community Recognition","Special Recognition","Lifetime Achievement Award"],
+"🏢 Business Success Celebration":["Business Launch","Business Anniversary","Business Expansion","Business Milestone","Successful Business Deal","New Business Branch"],
+"🏡 Property Celebration":["New House","New Apartment","Land Acquisition","Property Investment","Housewarming"],
+"💰 Financial Breakthrough Celebration":["Financial Breakthrough","Major Financial Achievement","Investment Success","Debt-Free Achievement","Financial Independence"],
+"🌟 Personal Achievement Celebration":["Personal Milestone","Long-Term Goal Achieved","Dream Come True","Personal Growth Achievement","Major Life Achievement"],
+"🎵 Creative Achievement Celebration":["Book Publication","Music Release","Film Release","Artistic Achievement","Creative Project Launch"],
+"❤️ Family Celebration":["Family Reunion","Family Milestone","Parents' Anniversary","Family Achievement","Special Family Gathering"],
+"🌍 Leadership Celebration":["Appointment to Leadership","Election Victory","Leadership Award","Appointment to Office","Leadership Milestone"],
+"🌐 International Achievement Celebration":["International Award","International Recognition","Global Achievement","International Appointment","Overseas Milestone"],
+"📚 Professional Qualification Celebration":["Professional Certification","New Professional Licence","Professional Membership","Qualification Achievement","Specialist Qualification"],
+"🥇 Sports Victory Celebration":["Tournament Victory","Championship Win","Personal Sports Record","Team Achievement","Sports Award"],
+"🎯 Personal Victory Celebration":["Overcoming a Challenge","Major Personal Victory","Completing a Difficult Journey","Achieving a Long-Term Goal"],
+"🚀 New Beginning Celebration":["Moving to a New City","Starting a New Journey","New Home","New Opportunity","New Chapter in Life"],
+"💡 Entrepreneurship Celebration":["Startup Launch","Entrepreneurial Milestone","First Major Customer","Business Breakthrough","Successful Startup"],
+"🏗️ Project Achievement Celebration":["Project Completion","Successful Project Launch","Major Project Milestone","Project Recognition"],
+"🤝 Reunion Celebration":["School Reunion","University Reunion","Friends Reunion","Family Reunion","Class Reunion"],
+"📈 Promotion Celebration":["Workplace Promotion","Leadership Promotion","New Position","Professional Advancement"],
+"😊 Everyday Happiness Celebration":["Special Happy Moment","Personal Good News","Wonderful Life Experience","Unexpected Happiness","Special Appreciation"],
+"🌿 Health & Wellness Celebration":["Wellness Milestone","Fitness Achievement","Recovery Milestone","Healthy Lifestyle Achievement"],
+"✈️ Travel & Adventure Celebration":["First International Trip","Dream Holiday","Travel Milestone","Adventure Achievement","Successful Journey"]
 };
 
-/* DAILY DUPLICATE PROTECTION */
-
-function getDateKey(){
-
-    const d=new Date();
-
-    return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-
-}
-
-let today=getDateKey();
-
-function loadUsed(){
-
-    try{
-
-        const saved=JSON.parse(
-            localStorage.getItem("kulzzy_global_used")||"{}"
-        );
-
-        if(saved.date!==today){
-            return {date:today,people:[]};
-        }
-
-        return saved;
-
-    }catch(e){
-
-        return {date:today,people:[]};
-
-    }
-
-}
-
-let used=loadUsed();
-
-function saveUsed(){
-
-    try{
-
-        localStorage.setItem(
-            "kulzzy_global_used",
-            JSON.stringify(used)
-        );
-
-    }catch(e){}
-
-}
-
-/* RANDOM GENERATOR */
-
-function randomItem(array){
-
-    return array[Math.floor(Math.random()*array.length)];
-
-}
-
-function generatePerson(){
-
-    const country=randomItem([
-        ...Object.keys(names),
-        .../* =========================================
-   GLOBAL DAILY NAME MEMORY
-   Prevent repeated full names worldwide
+/* =========================================
+   DAILY DUPLICATE PROTECTION
 ========================================= */
 
 function getDateKey(){
-
     const d=new Date();
-
-    return d.getFullYear()+"-"+
-        (d.getMonth()+1)+"-"+
-        d.getDate();
-
+    return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 }
 
 let today=getDateKey();
 
 function loadUsed(){
-
     try{
-
-        const saved=JSON.parse(
-            localStorage.getItem("kulzzy_global_used")||"{}"
-        );
-
+        const saved=JSON.parse(localStorage.getItem("kulzzy_global_used")||"{}");
         if(saved.date!==today){
-
-            return {
-                date:today,
-                people:[],
-                firstNames:[]
-            };
-
+            return {date:today,people:[],firstNames:[]};
         }
-
         return {
             date:today,
-            people:saved.people||[],
-            firstNames:saved.firstNames||[]
+            people:Array.isArray(saved.people)?saved.people:[],
+            firstNames:Array.isArray(saved.firstNames)?saved.firstNames:[]
         };
-
     }catch(e){
-
-        return {
-            date:today,
-            people:[],
-            firstNames:[]
-        };
-
+        return {date:today,people:[],firstNames:[]};
     }
-
 }
 
 let used=loadUsed();
 
 function saveUsed(){
-
     try{
-
-        localStorage.setItem(
-            "kulzzy_global_used",
-            JSON.stringify(used)
-        );
-
+        localStorage.setItem("kulzzy_global_used",JSON.stringify(used));
     }catch(e){
-
-        console.warn("Name memory storage unavailable.");
-
+        console.warn("Local name memory unavailable.");
     }
-
 }
-
 
 /* =========================================
-   RANDOM NAME GENERATOR
+   NAME GENERATOR
 ========================================= */
 
 function randomItem(array){
-
-    return array[
-        Math.floor(Math.random()*array.length)
-    ];
-
+    return array[Math.floor(Math.random()*array.length)];
 }
-
-
-/* COUNTRY NAME POOL */
-
-function getCountryPool(country){
-
-    if(globalNamePools[country]){
-
-        return globalNamePools[country];
-
-    }
-
-    if(names[country]){
-
-        const male=names[country].male.map(n=>n.split(" ")[0]);
-
-        const female=names[country].female.map(n=>n.split(" ")[0]);
-
-        const surnames=[...new Set(
-            [
-                ...names[country].male,
-                ...names[country].female
-            ].map(n=>n.split(" ").slice(-1)[0])
-        )];
-
-        return {
-            male,
-            female,
-            middle:surnames,
-            surname:surnames
-        };
-
-    }
-
-    /* Regional fallback for countries
-       without a dedicated expanded pool */
-
-    const african=[
-        "Abena","Kwame","Amani","Zawadi","Amara",
-        "Kofi","Nala","Baraka","Imani","Jabari"
-    ];
-
-    const asian=[
-        "Aarav","Mei","Hana","Ravi","Anika",
-        "Jun","Yuki","Amir","Sora","Kiran"
-    ];
-
-    const european=[
-        "Luca","Elena","Mateo","Freya","Nikolai",
-        "Mila","Adrian","Sofia","Leon","Alina"
-    ];
-
-    const pool=african.concat(asian,european);
-
-    return {
-        male:pool,
-        female:pool,
-        middle:pool,
-        surname:pool
-    };
-
-}
-
-
-/* NATIVE SCRIPT SUPPORT */
 
 const nativeNamePools={
-
 "China":{
 male:["伟","浩","明","俊","杰","宇","晨"],
 female:["美","月","静","雪","欣","婷","兰"]
 },
-
 "Japan":{
 male:["陽翔","悠真","蓮","湊","大翔"],
 female:["陽葵","凛","結衣","咲良","葵"]
 },
-
 "India":{
 male:["आरव","विवान","अर्जुन","ईशान"],
 female:["आध्या","अनन्या","दिया","मीरा"]
 },
-
 "Egypt":{
 male:["عمر","أحمد","يوسف","كريم"],
 female:["مريم","نور","ليلى","سلمى"]
 },
-
 "Saudi Arabia":{
 male:["فيصل","عبدالله","عمر","خالد"],
 female:["نورة","عائشة","ليان","مريم"]
 },
-
 "Russia":{
 male:["Александр","Дмитрий","Максим","Иван"],
 female:["Анастасия","Мария","София","Елена"]
 },
-
 "South Korea":{
 male:["민준","서준","도윤","예준"],
 female:["서연","서윤","지우","하은"]
 },
-
 "Greece":{
 male:["Γιώργος","Νίκος","Δημήτρης","Κωνσταντίνος"],
 female:["Μαρία","Ελένη","Σοφία","Αναστασία"]
 }
-
 };
 
-
-/* NAME NORMALIZATION */
-
 function normalizeName(name){
-
-    return name
-        .normalize("NFKC")
+    return name.normalize("NFKC")
         .toLocaleLowerCase()
         .replace(/[^\p{L}\p{N}]/gu,"");
-
 }
 
+function getCountryPool(countryName){
+    if(globalNamePools[countryName]){
+        return globalNamePools[countryName];
+    }
 
-/* CREATE UNIQUE PERSON */
+    const existing=names[countryName];
+    if(!existing)return null;
+
+    const male=existing.male.map(n=>n.split(" ")[0]);
+    const female=existing.female.map(n=>n.split(" ")[0]);
+
+    const surnames=[...new Set(
+        [...existing.male,...existing.female]
+        .map(n=>n.split(" ").slice(-1)[0])
+    )];
+
+    return {
+        male,
+        female,
+        middle:surnames,
+        surname:surnames
+    };
+}
 
 function generatePerson(){
-
-    const countries=[
+    const countries=[...new Set([
         ...Object.keys(globalNamePools),
-        ...Object.keys(names),
-        ...allCountries
-    ];
-
-    const uniqueCountries=[...new Set(countries)];
+        ...Object.keys(names)
+    ])];
 
     for(let attempt=0;attempt<5000;attempt++){
-
-        const country=randomItem(uniqueCountries);
-
+        const selectedCountry=randomItem(countries);
         const gender=Math.random()<0.5?"male":"female";
+        const pool=getCountryPool(selectedCountry);
 
-        const pool=getCountryPool(country);
+        if(!pool||!pool[gender]||!pool[gender].length)continue;
 
         const first=randomItem(pool[gender]);
+        const middlePool=pool.middle&&pool.middle.length?pool.middle:pool.surname;
+        const lastPool=pool.surname&&pool.surname.length?pool.surname:pool.middle;
 
-        const middle=randomItem(
-            pool.middle||pool.surname
-        );
-
-        const last=randomItem(pool.surname);
-
-        /* Different name structures */
+        const middle=randomItem(middlePool);
+        const last=randomItem(lastPool);
 
         let fullName;
 
-        if(country==="Indonesia"&&Math.random()<0.3){
-
+        if(selectedCountry==="Indonesia"&&Math.random()<0.3){
             fullName=first+" "+last;
-
-        }else if(
-            ["China","Japan","South Korea"].includes(country)
-        ){
-
+        }else if(["China","Japan"].includes(selectedCountry)){
             fullName=last+" "+first;
-
         }else{
-
             fullName=first+" "+middle+" "+last;
-
         }
 
         const id=normalizeName(fullName);
 
-        /* Global duplicate protection:
-           Country is deliberately NOT included. */
+        if(used.people.includes(id))continue;
 
-        if(used.people.includes(id)){
-
-            continue;
-
-        }
-
-        /* Avoid repeating first names unnecessarily */
-
-        const normalizedFirst=normalizeName(first);
-
-        const nativePool=nativeNamePools[country];
-
-        const nativeName=nativePool
-            ?randomItem(nativePool[gender])
-            :null;
+        const nativePool=nativeNamePools[selectedCountry];
+        const nativeName=nativePool?randomItem(nativePool[gender]):null;
 
         used.people.push(id);
 
+        const normalizedFirst=normalizeName(first);
         if(!used.firstNames.includes(normalizedFirst)){
-
             used.firstNames.push(normalizedFirst);
-
         }
 
         saveUsed();
 
         return {
-
-            name:nativeName
-                ?fullName+" ("+nativeName+")"
-                :fullName,
-
-            country:country,
-
-            gender:gender,
-
-            id:id
-
+            name:nativeName?fullName+" ("+nativeName+")":fullName,
+            country:selectedCountry,
+            gender,
+            id
         };
-
     }
 
-    /* If the daily pool becomes exhausted,
-       keep generating unique combinations. */
+    const fallbackId="global-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+    used.people.push(fallbackId);
+    saveUsed();
 
     return {
-
-        name:"Global Celebrant "+Date.now(),
-
+        name:"Global Celebrant",
         country:"International",
-
-        gender:"male",
-
-        id:"global-"+Date.now()
-
+        gender:"unknown",
+        id:fallbackId
     };
-
 }
 
-/* 50/50 CELEBRATION MIX */
+/* =========================================
+   50/50 CELEBRATION MIX
+========================================= */
 
 let nextBirthday=Math.random()<0.5;
 
 function chooseCelebration(){
-
     let category;
     let subcategory;
 
     if(nextBirthday){
-
-        const selectedCategory=randomItem(
-            Object.keys(birthdayCategories)
-        );
-
-        category=selectedCategory;
-
-        subcategory=randomItem(
-            birthdayCategories[selectedCategory]
-        );
-
+        category=randomItem(Object.keys(birthdayCategories));
+        subcategory=randomItem(birthdayCategories[category]);
     }else{
-
-        const selectedCategory=randomItem(
-            Object.keys(otherCategories)
-        );
-
-        category=selectedCategory;
-
-        subcategory=randomItem(
-            otherCategories[selectedCategory]
-        );
-
+        category=randomItem(Object.keys(otherCategories));
+        subcategory=randomItem(otherCategories[category]);
     }
 
     nextBirthday=!nextBirthday;
-
-    return {
-        category,
-        subcategory
-    };
-
+    return {category,subcategory};
 }
 
-/* DATE AND TIME */
+/* =========================================
+   DATE AND TIME
+========================================= */
 
 function formatDate(){
-
     return new Date().toLocaleDateString("en-US",{
-        year:"numeric",
-        month:"long",
-        day:"numeric"
+        year:"numeric",month:"long",day:"numeric"
     });
-
 }
 
 function formatTime(){
-
     return new Date().toLocaleTimeString("en-US",{
-        hour:"numeric",
-        minute:"2-digit",
-        hour12:true
+        hour:"numeric",minute:"2-digit",hour12:true
     });
-
 }
 
-/* GLOBAL DISPLAY ENGINE */
+/* =========================================
+   GLOBAL DISPLAY ENGINE
+========================================= */
 
 const bookingContent=document.getElementById("bookingContent");
-
 const personName=document.getElementById("personName");
 const celebration=document.getElementById("celebration");
 const country=document.getElementById("country");
 const date=document.getElementById("date");
 const time=document.getElementById("time");
-
 const progressBar=document.getElementById("progressBar");
 const counter=document.getElementById("counter");
 
@@ -1702,61 +712,25 @@ const DISPLAY_DURATION=6500;
 const TRANSITION_DURATION=180;
 
 function showBooking(){
+    const currentDate=getDateKey();
 
-    if(getDateKey()!==today){
-
-        today=getDateKey();
-
-        used={
-            date:today,
-            people:[]
-        };
-
+    if(currentDate!==today){
+        today=currentDate;
+        used={date:today,people:[],firstNames:[]};
         saveUsed();
-
     }
 
-    let person;
-    let attempts=0;
-
-    do{
-
-        person=generatePerson();
-
-        attempts++;
-
-    }while(
-        used.people.includes(person.id)&&
-        attempts<1000
-    );
-
-    if(used.people.includes(person.id)){
-
-        used.people=[];
-
-    }
-
-    used.people.push(person.id);
-
-    saveUsed();
-
+    const person=generatePerson();
     const selected=chooseCelebration();
 
     personName.textContent=person.name;
-
-    celebration.textContent=
-        selected.category+" · "+selected.subcategory;
-
+    celebration.textContent=selected.category+" · "+selected.subcategory;
     country.textContent=person.country;
-
     date.textContent=formatDate();
-
     time.textContent=formatTime();
 
     totalShown++;
-
-    counter.textContent=
-        "GLOBAL CELEBRATIONS · "+totalShown;
+    counter.textContent="GLOBAL CELEBRATIONS · "+totalShown;
 
     bookingContent.classList.remove("hidden");
 
@@ -1764,47 +738,29 @@ function showBooking(){
     progressBar.style.width="0%";
 
     requestAnimationFrame(()=>{
-
-        progressBar.style.transition=
-            "width "+(DISPLAY_DURATION/1000)+"s linear";
-
+        progressBar.style.transition="width "+(DISPLAY_DURATION/1000)+"s linear";
         progressBar.style.width="100%";
-
     });
 
     clearTimeout(displayTimer);
 
     displayTimer=setTimeout(()=>{
-
         bookingContent.classList.add("hidden");
 
-        setTimeout(()=>{
-
-            showBooking();
-
-        },TRANSITION_DURATION);
-
+        setTimeout(showBooking,TRANSITION_DURATION);
     },DISPLAY_DURATION);
-
 }
 
-/* DAILY RESET CHECK */
+/* CHECK FOR A NEW DAY */
 
 setInterval(()=>{
+    const currentDate=getDateKey();
 
-    if(getDateKey()!==today){
-
-        today=getDateKey();
-
-        used={
-            date:today,
-            people:[]
-        };
-
+    if(currentDate!==today){
+        today=currentDate;
+        used={date:today,people:[],firstNames:[]};
         saveUsed();
-
     }
-
 },30000);
 
 /* START GLOBAL DISPLAY */
@@ -1812,7 +768,6 @@ setInterval(()=>{
 showBooking();
 
 </script>
-
 
 <!-- =========================================
      FIREBASE ALL TIME BOOKINGS
@@ -1831,44 +786,26 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-
 /* FIREBASE CONFIGURATION */
 
 const firebaseConfig={
-
     apiKey:"AIzaSyDcdd3ZSae1Ddxmpw7pFVNwPNql0cF6C2",
-
     authDomain:"birthday-wishes-960bd.firebaseapp.com",
-
     databaseURL:"https://birthday-wishes-960bd-default-rtdb.europe-west1.firebasedatabase.app",
-
     projectId:"birthday-wishes-960bd",
-
     storageBucket:"birthday-wishes-960bd.firebasestorage.app",
-
     messagingSenderId:"61276094940",
-
     appId:"1:61276094940:web:5863a7d82caf1628170f19",
-
     measurementId:"G-F9HZHJPXRL"
-
 };
-
 
 /* SEPARATE FIREBASE APP */
 
-const app=initializeApp(
-    firebaseConfig,
-    "kulzzyGlobalCelebrationDisplay"
-);
-
+const app=initializeApp(firebaseConfig,"kulzzyGlobalCelebrationDisplay");
 const db=getDatabase(app);
 
 const realBookings=document.getElementById("realBookings");
 const realCounter=document.getElementById("realCounter");
-
-
-/* DISPLAY SETTINGS */
 
 const REAL_DISPLAY_DURATION=6000;
 const REAL_TRANSITION_DURATION=180;
@@ -1876,46 +813,31 @@ const REAL_TRANSITION_DURATION=180;
 let allRealBookings=[];
 let currentRealIndex=0;
 let realDisplayTimer=null;
-let latestSnapshotData=null;
-
 
 /* SAFE TEXT ELEMENT */
 
 function addInfo(card,label,value){
-
     const row=document.createElement("div");
-
     row.className="real-info";
 
     const labelNode=document.createElement("span");
-
     labelNode.textContent=label+": ";
 
     const valueNode=document.createElement("strong");
-
     valueNode.textContent=value||"Not provided";
 
     row.appendChild(labelNode);
     row.appendChild(valueNode);
-
     card.appendChild(row);
-
 }
-
 
 /* FORMAT BOOKING DATE */
 
 function formatBookingDate(value){
-
-    if(!value){
-        return "Date not available";
-    }
+    if(!value)return "Date not available";
 
     const parts=String(value).split("-");
-
-    if(parts.length!==3){
-        return String(value);
-    }
+    if(parts.length!==3)return String(value);
 
     const parsed=new Date(
         Number(parts[0]),
@@ -1924,131 +846,70 @@ function formatBookingDate(value){
     );
 
     return parsed.toLocaleDateString("en-US",{
-        day:"numeric",
-        month:"long",
-        year:"numeric"
+        day:"numeric",month:"long",year:"numeric"
     });
-
 }
-
 
 /* EMPTY OR ERROR DISPLAY */
 
 function showRealEmpty(message,isError=false){
-
     clearTimeout(realDisplayTimer);
-
     realBookings.replaceChildren();
 
     const empty=document.createElement("div");
-
     empty.className=isError?"real-error":"real-empty";
-
     empty.textContent=message;
 
     realBookings.appendChild(empty);
-
     realCounter.textContent="KULZZY RADIO · ALL TIME BOOKINGS";
-
 }
-
 
 /* CREATE BOOKING CARD */
 
 function createRealBookingCard(booking){
-
     const card=document.createElement("article");
-
     card.className="real-booking";
 
     const content=document.createElement("div");
-
     content.className="real-content";
 
     const kicker=document.createElement("div");
-
     kicker.className="real-kicker";
-
     kicker.textContent="KULZZY RADIO · CONFIRMED BOOKING DISPLAY";
-
     content.appendChild(kicker);
 
-
     const name=document.createElement("div");
-
     name.className="real-name";
-
     name.textContent=booking.celebrantName||"Celebrant";
-
     content.appendChild(name);
 
-
-    addInfo(
-        content,
-        "CELEBRATION",
-        booking.celebrationType
-    );
-
-
-    addInfo(
-        content,
-        "CELEBRATION TYPE",
-        booking.celebrationSubcategory||
-        booking.celebrationDetails
-    );
-
-
-    addInfo(
-        content,
-        "COUNTRY",
-        booking.country
-    );
-
-
-    addInfo(
-        content,
-        "DATE",
-        formatBookingDate(booking.announcementDate)
-    );
-
+    addInfo(content,"CELEBRATION",booking.celebrationType);
+    addInfo(content,"CELEBRATION TYPE",booking.celebrationSubcategory||booking.celebrationDetails);
+    addInfo(content,"COUNTRY",booking.country);
+    addInfo(content,"DATE",formatBookingDate(booking.announcementDate));
 
     const progress=document.createElement("div");
-
     progress.className="real-progress";
 
     const bar=document.createElement("div");
-
     bar.className="real-progress-bar";
 
     progress.appendChild(bar);
-
     card.appendChild(content);
-
     card.appendChild(progress);
 
-    return {
-        card,
-        content,
-        bar
-    };
-
+    return {card,content,bar};
 }
-
 
 /* DISPLAY CURRENT BOOKING */
 
 function showRealBooking(){
-
     if(allRealBookings.length===0){
-
         showRealEmpty("No real bookings available yet.");
-
         return;
-
     }
 
     const booking=allRealBookings[currentRealIndex];
-
     const display=createRealBookingCard(booking);
 
     realBookings.replaceChildren(display.card);
@@ -2059,155 +920,88 @@ function showRealBooking(){
         " OF "+
         allRealBookings.length;
 
-
     requestAnimationFrame(()=>{
-
         display.bar.style.transition="none";
-
         display.bar.style.width="0%";
 
         requestAnimationFrame(()=>{
-
             display.bar.style.transition=
                 "width "+(REAL_DISPLAY_DURATION/1000)+"s linear";
-
             display.bar.style.width="100%";
-
         });
-
     });
-
 
     clearTimeout(realDisplayTimer);
 
     realDisplayTimer=setTimeout(()=>{
-
         display.content.classList.add("hidden");
 
         setTimeout(()=>{
-
             currentRealIndex++;
 
             if(currentRealIndex>=allRealBookings.length){
-
                 currentRealIndex=0;
-
             }
 
             showRealBooking();
-
         },REAL_TRANSITION_DURATION);
-
     },REAL_DISPLAY_DURATION);
-
 }
-
 
 /* PROCESS FIREBASE BOOKINGS */
 
 function displayRealBookings(data){
-
-    latestSnapshotData=data;
-
     const bookings=Object.entries(data||{})
-
         .filter(([id,booking])=>{
-
             return booking&&
                 booking.requestType==="liveAnnouncement"&&
                 booking.celebrantName;
-
         })
-
         .sort((a,b)=>{
-
-            return (
-                Number(b[1].createdAt)||0
-            )-(
-                Number(a[1].createdAt)||0
-            );
-
+            return (Number(b[1].createdAt)||0)-
+                   (Number(a[1].createdAt)||0);
         });
 
-
     allRealBookings=bookings.map(([id,booking])=>({
-
         id,
-
         ...booking
-
     }));
 
-
     if(allRealBookings.length===0){
-
         showRealEmpty("No real bookings available yet.");
-
         return;
-
     }
 
-
-    /* ALWAYS START WITH THE LATEST BOOKING */
-
     currentRealIndex=0;
-
     showRealBooking();
-
 }
-
 
 /* FIREBASE CONNECTION */
 
 function loadRealBookings(){
-
     try{
-
         const bookingsRef=ref(db,"birthdayWishes");
 
         onValue(
-
             bookingsRef,
-
             snapshot=>{
-
                 displayRealBookings(snapshot.val());
-
             },
-
             error=>{
-
-                console.error(
-                    "Real bookings display error:",
-                    error
-                );
-
-                showRealEmpty(
-                    "Firebase error: "+error.code,
-                    true
-                );
-
+                console.error("Real bookings display error:",error);
+                showRealEmpty("Firebase error: "+error.code,true);
             }
-
         );
-
     }catch(error){
-
-        console.error(
-            "Firebase connection error:",
-            error
-        );
+        console.error("Firebase connection error:",error);
 
         showRealEmpty(
             "Firebase error: "+
             (error.code||error.message||"Connection failed"),
             true
         );
-
     }
-
 }
-
 
 /* START FIREBASE INDEPENDENTLY */
 
