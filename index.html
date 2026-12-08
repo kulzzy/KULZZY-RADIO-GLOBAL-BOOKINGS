@@ -40,6 +40,10 @@ body{
 .real-info{color:#e5edf7;font-size:14px;line-height:1.7;font-weight:700;margin-top:10px;overflow-wrap:anywhere}
 .real-counter{margin-top:12px;text-align:center;color:#aabbd0;font-size:10px;font-weight:800;letter-spacing:1.3px}
 .real-empty,.real-error{text-align:center;color:#dce5f1;font-size:13px;padding:25px 12px;border:1px solid rgba(238,193,83,.45);border-radius:16px;background:linear-gradient(145deg,rgba(20,43,72,.98),rgba(4,15,32,.99))}
+.playback-controls{display:flex;justify-content:center;margin:0 0 12px}
+.playback-controls button{appearance:none;border:1px solid #e8b947;border-radius:999px;padding:10px 18px;background:linear-gradient(135deg,#f5d77e,#c9942d);color:#07152b;font-size:11px;font-weight:900;letter-spacing:.7px;cursor:pointer;min-height:40px}
+.playback-controls button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.playback-controls button:active{transform:scale(.98)}
 @media(max-width:380px){body{padding:11px}.booking-card,.real-booking{padding:20px 12px}.detail{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.booking-content,.real-content{transition:none}}
 </style>
@@ -50,6 +54,7 @@ body{
  <h1>KULZZY RADIO GLOBAL</h1><h2>CELEBRATION BOOKINGS</h2>
  <div class="gold-line"><span></span><b></b><span></span></div>
 </header>
+<div class="playback-controls"><button type="button" id="globalPauseButton" aria-pressed="false">⏸ PAUSE CELEBRATIONS</button></div>
 <section class="booking-card">
  <div class="booking-content" id="bookingContent">
   <div class="booking-kicker">KULZZY RADIO · GLOBAL COMMUNITY</div>
@@ -66,6 +71,7 @@ body{
 <div class="booking-counter" id="counter">GLOBAL CELEBRATIONS</div>
 <section class="real-section">
  <h3 class="real-heading">ALL TIME BOOKINGS</h3>
+ <div class="playback-controls"><button type="button" id="realPauseButton" aria-pressed="false">⏸ PAUSE BOOKINGS</button></div>
  <div class="real-bookings" id="realBookings"><div class="real-empty">Loading bookings...</div></div>
  <div class="real-counter" id="realCounter">KULZZY RADIO · ALL TIME BOOKINGS</div>
 </section>
@@ -78,7 +84,13 @@ body{
    not claims about the identity of real customers.
 ===================================================== */
 const countryPools = {
-"Nigeria":{male:["Chinedu","Chukwuemeka","Ikenna","Obinna","Kelechi","Somto","Nnamdi","Uche","Emeka","Ifeanyi","Oluwaseun","Oluwatobi","Adebayo","Ayodele","Olamide","Abdullahi","Musa","Ibrahim"],female:["Chiamaka","Chinonso","Adaeze","Nneka","Ifeoma","Ngozi","Chidinma","Amarachi","Oluchi","Oluwaseun","Temilade","Yetunde","Folake","Zainab","Amina","Hadiza"],surname:["Okafor","Nwosu","Eze","Obi","Okoro","Umeh","Onyeka","Adeyemi","Adebayo","Oladipo","Balogun","Okonkwo","Abdullahi","Mohammed","Ibrahim","Bello"]},
+"Nigeria":{groups:[
+{label:"Igbo",male:["Chinedu","Chukwuemeka","Ikenna","Obinna","Kelechi","Somtochukwu","Nnamdi","Uchechukwu","Emeka","Ifeanyi","Chibuzo","Tochukwu","Okechukwu","Ebuka"],female:["Chiamaka","Chinonso","Adaeze","Nneka","Ifeoma","Ngozi","Chidinma","Amarachi","Oluchi","Ugochi","Onyinye","Chisom","Nkiruka"],surname:["Okafor","Nwosu","Eze","Obi","Okoro","Umeh","Onyeka","Okonkwo","Nwachukwu","Ekwueme","Ibe","Madu"]},
+{label:"Yoruba",male:["Oluwaseun","Oluwatobi","Adebayo","Ayodele","Olamide","Temitope","Adekunle","Babajide","Olumide","Damilola","Abiola","Folarin","Akinwale"],female:["Yetunde","Folake","Abisola","Temilade","Adesewa","Simisola","Omotola","Tolu","Bimpe","Doyin","Morounranti","Anuoluwapo"],surname:["Adeyemi","Adebayo","Oladipo","Balogun","Ogunleye","Ojo","Akinyemi","Fashola","Afolabi","Olawale","Adesanya","Oyekan"]},
+{label:"Hausa",male:["Abdullahi","Musa","Ibrahim","Yusuf","Usman","Sani","Bashir","Aminu","Tijjani","Haruna","Mansur","Kabiru","Mustapha"],female:["Aisha","Zainab","Amina","Hadiza","Maryam","Fatima","Hauwa","Khadija","Rukayya","Bilqisu","Safiya","Asma'u"],surname:["Abdullahi","Mohammed","Ibrahim","Bello","Yusuf","Sani","Usman","Musa","Garba","Shehu","Lawal","Danjuma"]},
+{label:"Edo",male:["Osayande","Eghosa","Osarobo","Omoregie","Efosa","Igbinosa"],female:["Osaretin","Efe","Ese","Osasere","Eghonghon"],surname:["Omoregie","Igbinosa","Eweka","Aigbe","Osemwengie","Okojie"]},
+{label:"Ijaw",male:["Tari","Ebi","Preye","Seiyefa","Kuro"],female:["Tare","Ebiye","Miebi","Preye"],surname:["Ebi","Tari","Briggs","Kuro","Biriye","Benibo"]}
+]},
 "Ghana":{male:["Kwame","Kofi","Yaw","Kojo","Kwabena","Kwaku","Kwesi","Kwadwo","Fiifi","Nana","Ekow"],female:["Ama","Akosua","Abena","Adwoa","Afia","Yaa","Esi","Akua","Efua","Mansa","Araba"],surname:["Mensah","Asante","Boateng","Owusu","Osei","Agyeman","Appiah","Amponsah","Acheampong","Darko","Addo"]},
 "Kenya":{male:["Kamau","Mwangi","Kipchoge","Kiptoo","Baraka","Juma","Otieno","Omondi","Odhiambo","Maina","Njoroge"],female:["Wanjiku","Akinyi","Achieng","Njeri","Nyambura","Mumbi","Atieno","Adhiambo","Chebet","Zawadi"],surname:["Kamau","Mwangi","Otieno","Omondi","Njoroge","Kiptoo","Kimani","Wanjala","Kariuki","Mutua"]},
 "South Africa":{male:["Thabo","Sipho","Sibusiso","Mandla","Bongani","Lwazi","Themba","Mpho","Kagiso","Lethabo"],female:["Nomsa","Zanele","Thandiwe","Lerato","Naledi","Nokuthula","Amahle","Ayanda","Nandi","Palesa"],surname:["Nkosi","Dlamini","Khumalo","Mokoena","Ndlovu","Mthembu","Zulu","Mahlangu","Molefe"]},
@@ -208,14 +220,17 @@ function generatePerson(){
   const pool=countryPools[selectedCountry];
   if(!pool)continue;
   const gender=Math.random()<0.5?"male":"female";
-  const first=randomItem(pool[gender]);
-  const last=randomItem(pool.surname);
+  let first,last,groupLabel="";
+  if(selectedCountry==="Nigeria"){
+   const ethnicGroup=randomItem(pool.groups);
+   first=randomItem(ethnicGroup[gender]);last=randomItem(ethnicGroup.surname);groupLabel=ethnicGroup.label;
+  }else{first=randomItem(pool[gender]);last=randomItem(pool.surname)}
   const fullName=["China","Japan"].includes(selectedCountry)?last+" "+first:first+" "+last;
   const id=selectedCountry+"-"+normalizeName(fullName);
   if(used.people.includes(id))continue;
   used.people.push(id);
   saveUsed();
-  return {name:fullName,country:selectedCountry,gender,id};
+  return {name:fullName,country:selectedCountry+(groupLabel?" · "+groupLabel:""),gender,id};
  }
  /* If today's pool has been exhausted, start a new local
     name cycle rather than getting stuck on one fallback. */
@@ -227,7 +242,7 @@ function generatePerson(){
  const fullName=randomItem(pool[gender])+" "+randomItem(pool.surname);
  const id=selectedCountry+"-"+normalizeName(fullName);
  used.people.push(id);saveUsed();
- return {name:fullName,country:selectedCountry,gender,id};
+ return {name:fullName,country:selectedCountry+(groupLabel?" · "+groupLabel:""),gender,id};
 }
 let nextBirthday=Math.random()<0.5;
 function chooseCelebration(){
@@ -251,7 +266,7 @@ function formatTime(){
 }
 
 /* =====================================================
-   GLOBAL CELEBRATION DISPLAY ENGINE
+   GLOBAL CELEBRATION DISPLAY ENGINE + PAUSE / PLAY
 ===================================================== */
 const bookingContent=document.getElementById("bookingContent");
 const personName=document.getElementById("personName");
@@ -261,36 +276,31 @@ const date=document.getElementById("date");
 const time=document.getElementById("time");
 const progressBar=document.getElementById("progressBar");
 const counter=document.getElementById("counter");
-let totalShown=0,displayTimer=null;
+const globalPauseButton=document.getElementById("globalPauseButton");
+let totalShown=0,displayTimer=null,globalPaused=false;
 const DISPLAY_DURATION=6500,TRANSITION_DURATION=180;
 function showBooking(){
+ if(globalPaused)return;
  const currentDate=getDateKey();
  if(currentDate!==today){today=currentDate;used={date:today,people:[]};saveUsed()}
- const person=generatePerson();
- const selected=chooseCelebration();
+ const person=generatePerson(),selected=chooseCelebration();
  personName.textContent=person.name;
  celebration.textContent=selected.category+" · "+selected.subcategory;
- country.textContent=person.country;
- date.textContent=formatDate();
- time.textContent=formatTime();
- totalShown++;
- counter.textContent="GLOBAL CELEBRATIONS · "+totalShown;
+ country.textContent=person.country;date.textContent=formatDate();time.textContent=formatTime();
+ totalShown++;counter.textContent="GLOBAL CELEBRATIONS · "+totalShown;
  bookingContent.classList.remove("hidden");
  progressBar.style.transition="none";progressBar.style.width="0%";
- requestAnimationFrame(()=>{
-  progressBar.style.transition="width "+(DISPLAY_DURATION/1000)+"s linear";
-  progressBar.style.width="100%";
- });
+ requestAnimationFrame(()=>{if(globalPaused)return;progressBar.style.transition="width "+(DISPLAY_DURATION/1000)+"s linear";progressBar.style.width="100%"});
  clearTimeout(displayTimer);
- displayTimer=setTimeout(()=>{
-  bookingContent.classList.add("hidden");
-  setTimeout(showBooking,TRANSITION_DURATION);
- },DISPLAY_DURATION);
+ displayTimer=setTimeout(()=>{if(globalPaused)return;bookingContent.classList.add("hidden");setTimeout(()=>{if(!globalPaused)showBooking()},TRANSITION_DURATION)},DISPLAY_DURATION);
 }
-setInterval(()=>{
- const currentDate=getDateKey();
- if(currentDate!==today){today=currentDate;used={date:today,people:[]};saveUsed()}
-},30000);
+function setGlobalPaused(paused){
+ globalPaused=paused;clearTimeout(displayTimer);
+ if(paused){progressBar.style.transition="none";globalPauseButton.textContent="▶ PLAY CELEBRATIONS";globalPauseButton.setAttribute("aria-pressed","true");counter.textContent="GLOBAL CELEBRATIONS · PAUSED"}
+ else{globalPauseButton.textContent="⏸ PAUSE CELEBRATIONS";globalPauseButton.setAttribute("aria-pressed","false");showBooking()}
+}
+globalPauseButton.addEventListener("click",()=>setGlobalPaused(!globalPaused));
+setInterval(()=>{const currentDate=getDateKey();if(currentDate!==today){today=currentDate;used={date:today,people:[]};saveUsed()}},30000);
 showBooking();
 </script>
 
@@ -314,7 +324,8 @@ const db=getDatabase(app);
 const realBookings=document.getElementById("realBookings");
 const realCounter=document.getElementById("realCounter");
 const REAL_DISPLAY_DURATION=6000,REAL_TRANSITION_DURATION=180;
-let allRealBookings=[],currentRealIndex=0,realDisplayTimer=null;
+let allRealBookings=[],currentRealIndex=0,realDisplayTimer=null,realPaused=false;
+const realPauseButton=document.getElementById("realPauseButton");
 
 function addInfo(card,label,value){
  const row=document.createElement("div");row.className="real-info";
@@ -350,6 +361,7 @@ function createRealBookingCard(booking){
  return {card,content,bar};
 }
 function showRealBooking(){
+ if(realPaused)return;
  if(!allRealBookings.length){showRealEmpty("No real bookings available yet.");return}
  const display=createRealBookingCard(allRealBookings[currentRealIndex]);
  realBookings.replaceChildren(display.card);
@@ -365,18 +377,25 @@ function showRealBooking(){
  realDisplayTimer=setTimeout(()=>{
   display.content.classList.add("hidden");
   setTimeout(()=>{
+   if(realPaused)return;
    currentRealIndex=(currentRealIndex+1)%allRealBookings.length;
    showRealBooking();
   },REAL_TRANSITION_DURATION);
  },REAL_DISPLAY_DURATION);
 }
+function setRealPaused(paused){
+ realPaused=paused;clearTimeout(realDisplayTimer);
+ if(paused){realPauseButton.textContent="▶ PLAY BOOKINGS";realPauseButton.setAttribute("aria-pressed","true");realCounter.textContent="ALL TIME BOOKINGS · PAUSED"}
+ else{realPauseButton.textContent="⏸ PAUSE BOOKINGS";realPauseButton.setAttribute("aria-pressed","false");if(allRealBookings.length)showRealBooking()}
+}
+realPauseButton.addEventListener("click",()=>setRealPaused(!realPaused));
 function displayRealBookings(data){
  const bookings=Object.entries(data||{})
   .filter(([id,booking])=>booking&&booking.requestType==="liveAnnouncement"&&booking.celebrantName)
   .sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
  allRealBookings=bookings.map(([id,booking])=>({id,...booking}));
  if(!allRealBookings.length){showRealEmpty("No real bookings available yet.");return}
- currentRealIndex=0;showRealBooking();
+ currentRealIndex=0;if(!realPaused)showRealBooking();
 }
 function loadRealBookings(){
  try{
